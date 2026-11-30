@@ -1,5 +1,77 @@
 [
   {
+    "slug": "olografia-eventi-phygital",
+    "category": "progetti-conclusi",
+    "title": "PHYGITAL: a distanza, ma sullo stesso palco.",
+    "excerpt": "Non solo un relatore collegato da remoto. Scopri come la tecnologia olografica può trasformare gli eventi ibridi in esperienze di presenza, dialogo e interazione.",
+    "metaTitle": "Olografia per eventi e congressi: oltre lo streaming",
+    "metaDescription": "Scopri come la tecnologia olografica può trasformare congressi ed eventi ibridi, portando relatori da remoto sul palco e favorendo l'interazione in tempo reale.",
+    "date": "2026-11-30",
+    "readTime": "8 min",
+    "image": {
+      "src": "/assets/leanlab/progetti-olografia-eventi-phygital/cover.jpg",
+      "alt": "Cover LeanLab Behind the Lab: PHYGITAL, a distanza ma sullo stesso palco. Tecnologia olografica per eventi ibridi.",
+      "replaceHint": "Sostituire con cover definitiva della newsletter o foto ufficiale quando disponibile."
+    },
+    "author": "LeanMe – Open Innovation Hub",
+    "tags": [
+      "Olografia per eventi",
+      "Olografia",
+      "Ologrammi per congressi",
+      "Phygital",
+      "Eventi phygital",
+      "Telepresenza olografica",
+      "Relatori da remoto",
+      "Eventi ibridi",
+      "Eventi ibridi innovativi",
+      "Regia integrata",
+      "Regia eventi ibridi",
+      "Innovazione digitale",
+      "Telepresenza",
+      "Progetti"
+    ],
+    "bodyTemplate": "progetti-olografia-eventi-phygital",
+    "hideDefaultImage": true,
+    "cta": {
+      "href": "/prenota-consulenza",
+      "label": "Parliamone"
+    },
+    "relatedLinks": [
+      {
+        "href": "/come-possiamo-aiutarti/partner-eventi",
+        "label": "Partner per i tuoi eventi"
+      },
+      {
+        "href": "/leanlab/articolo/le-parole-che-curano",
+        "label": "Le parole che curano"
+      }
+    ],
+    "faq": [
+      {
+        "question": "È possibile far intervenire un relatore in diretta attraverso una presenza olografica?",
+        "answer": "Sì. Attraverso sistemi di acquisizione, trasmissione e visualizzazione audiovisiva è possibile riprodurre l'immagine del relatore sul palco e consentire un'interazione in tempo reale."
+      },
+      {
+        "question": "Qual è la differenza tra un videocollegamento e una presenza olografica?",
+        "answer": "Nel videocollegamento tradizionale il relatore appare all'interno di uno schermo. La presenza olografica mira invece a integrarne l'immagine nello spazio scenico, creando una maggiore percezione di presenza fisica."
+      },
+      {
+        "question": "La tecnologia olografica può essere utilizzata nei congressi scientifici?",
+        "answer": "Sì, può essere integrata in sessioni scientifiche, tavole rotonde, interviste e interventi di esperti internazionali, previa valutazione della fattibilità tecnica."
+      },
+      {
+        "question": "È possibile integrare l'olografia in un evento già progettato?",
+        "answer": "Dipende dalle caratteristiche della location, dagli spazi disponibili, dall'illuminazione, dalla connettività e dalla configurazione della regia. È consigliabile effettuare una valutazione tecnica preventiva."
+      }
+    ],
+    "inPocheParole": [
+      "PHYGITAL: a distanza, ma sullo stesso palco è un articolo della rubrica Progetti – Behind the Lab su come la tecnologia olografica può portare un relatore remoto nello spazio scenico di un evento ibrido.",
+      "Il problema tipico degli eventi ibridi è la separazione percepita tra chi è in sala e chi appare su uno schermo: due ambienti, un'unica occasione da tenere insieme.",
+      "La soluzione proposta è una presenza audiovisiva a grandezza naturale, con connessione bidirezionale, regia integrata e progettazione tecnica della scena, senza inventare case study o hardware specifici.",
+      "LeanMe parte dal problema del cliente: fattibilità, ambienti, prove e regia live. L'obiettivo è ridurre la percezione della distanza preservando dialogo e relazione. Powered by Human Intelligence. Amplified by AI."
+    ]
+  },
+  {
     "slug": "dentro-unazienda-ibrida",
     "category": "vita-in-leanme",
     "title": "Dentro un'azienda ibrida: il breve racconto, ora su Amazon",

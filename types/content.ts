@@ -191,6 +191,7 @@ export type LeanLabArticleBodyTemplate =
   | "newsletter-ricerca-episodio-02"
   | "progetti-san-lazzaro"
   | "progetti-parole-che-curano"
+  | "progetti-olografia-eventi-phygital"
   | "digital-twin-gemelli-digitali"
   | "ai-act-regole-intelligenza-artificiale";
 
@@ -231,6 +232,8 @@ export interface LeanLabArticle {
   excerpt: string | string[];
   /** Meta description dedicata, quando il box riepilogo non è il testo SEO. */
   metaDescription?: string;
+  /** Title SEO dedicato, quando diverso dal titolo editoriale in pagina. */
+  metaTitle?: string;
   date: string;
   readTime: string;
   image: ImageAsset;

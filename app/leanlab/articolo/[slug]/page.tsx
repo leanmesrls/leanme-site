@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps) {
   const description = article.metaDescription ?? excerpt;
 
   return createPageMetadata({
-    title: article.title,
+    title: article.metaTitle ?? article.title,
     description,
     path: `/leanlab/articolo/${slug}`,
     image: article.image.src,

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Rappresentazione illustrativa: regia tecnica integrata">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101018"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- monitors wall -->
+  <g>
+    <rect x="80" y="60" width="200" height="120" rx="8" fill="#0c1420" stroke="#3ec6ff" stroke-opacity="0.5"/>
+    <rect x="300" y="60" width="200" height="120" rx="8" fill="#140818" stroke="#7c4dff" stroke-opacity="0.5"/>
+    <rect x="520" y="60" width="200" height="120" rx="8" fill="#160810" stroke="#e6007e" stroke-opacity="0.5"/>
+    <rect x="80" y="200" width="200" height="120" rx="8" fill="#0c1420" stroke="#3ec6ff" stroke-opacity="0.35"/>
+    <rect x="300" y="200" width="200" height="120" rx="8" fill="#140818" stroke="#c4b5fd" stroke-opacity="0.4"/>
+    <rect x="520" y="200" width="200" height="120" rx="8" fill="#0a1820" stroke="#8adfff" stroke-opacity="0.45"/>
+  </g>
+  <!-- mini waveforms / people glyphs -->
+  <g fill="#3ec6ff" opacity="0.7">
+    <circle cx="180" cy="110" r="18"/>
+    <rect x="155" y="130" width="50" height="30" rx="12"/>
+  </g>
+  <g fill="#c4b5fd" opacity="0.7">
+    <circle cx="400" cy="110" r="18"/>
+    <rect x="375" y="130" width="50" height="30" rx="12"/>
+  </g>
+  <g fill="#e6007e" opacity="0.7">
+    <rect x="560" y="95" width="120" height="10" rx="3"/>
+    <rect x="560" y="115" width="90" height="10" rx="3"/>
+    <rect x="560" y="135" width="105" height="10" rx="3"/>
+  </g>
+  <!-- mixer desk -->
+  <rect x="120" y="380" width="560" height="120" rx="14" fill="#181820" stroke="#ffffff" stroke-opacity="0.12"/>
+  <g>
+    <circle cx="180" cy="440" r="16" fill="#3ec6ff"/>
+    <circle cx="240" cy="440" r="16" fill="#7c4dff"/>
+    <circle cx="300" cy="440" r="16" fill="#e6007e"/>
+    <circle cx="360" cy="440" r="16" fill="#8adfff"/>
+    <rect x="420" y="420" width="200" height="40" rx="8" fill="#0c0614" stroke="#c4b5fd" stroke-opacity="0.4"/>
+  </g>
+  <text x="400" y="545" text-anchor="middle" fill="#c4b5fd" font-family="Arial, sans-serif" font-size="18" font-weight="700">REGIA INTEGRATA</text>
+  <text x="40" y="585" fill="#ffffff" opacity="0.45" font-family="Arial, sans-serif" font-size="14">Rappresentazione illustrativa</text>
+</svg>

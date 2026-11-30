@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Cover LeanLab: Phygital, a distanza ma sullo stesso palco">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140818"/>
+      <stop offset="50%" stop-color="#0a0612"/>
+      <stop offset="100%" stop-color="#020308"/>
+    </linearGradient>
+    <linearGradient id="holo" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#9af3ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#3ec6ff" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="48%" r="30%">
+      <stop offset="0%" stop-color="#3ec6ff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#3ec6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="860" cy="300" r="220" fill="url(#glow)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="none" stroke="#7c4dff" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="90" y="120" fill="#c4b5fd" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">PROGETTI — BEHIND THE LAB</text>
+  <text x="90" y="220" fill="#ffffff" font-family="Arial, sans-serif" font-size="64" font-weight="800">PHYGITAL.</text>
+  <text x="90" y="290" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="700">A distanza, ma sullo</text>
+  <text x="90" y="350" fill="#e6007e" font-family="Arial, sans-serif" font-size="42" font-weight="700">stesso palco.</text>
+  <text x="90" y="430" fill="#ffffff" opacity="0.75" font-family="Arial, sans-serif" font-size="22">Olografia per eventi ibridi e phygital</text>
+  <rect x="90" y="470" width="280" height="40" rx="20" fill="#e6007e"/>
+  <text x="230" y="496" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="700">PROBLEMA → SOLUZIONE</text>
+  <!-- holo figure -->
+  <g transform="translate(900 180)">
+    <path d="M-48 40 Q-52 170 -34 280 L34 280 Q52 170 48 40 Z" fill="url(#holo)"/>
+    <ellipse cx="0" cy="10" rx="32" ry="36" fill="#b8f8ff" opacity="0.85"/>
+    <g stroke="#dffcff" stroke-opacity="0.28" stroke-width="1">
+      <line x1="-42" y1="80" x2="42" y2="80"/>
+      <line x1="-40" y1="120" x2="40" y2="120"/>
+      <line x1="-36" y1="160" x2="36" y2="160"/>
+      <line x1="-32" y1="200" x2="32" y2="200"/>
+      <line x1="-28" y1="240" x2="28" y2="240"/>
+    </g>
+  </g>
+</svg>

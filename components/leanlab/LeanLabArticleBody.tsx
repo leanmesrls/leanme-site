@@ -15,6 +15,7 @@ import { NewsletterRicercaEpisodio01 } from "./articles/NewsletterRicercaEpisodi
 import { NewsletterRicercaEpisodio02 } from "./articles/NewsletterRicercaEpisodio02";
 import { AiActRegoleIntelligenzaArtificiale } from "./articles/AiActRegoleIntelligenzaArtificiale";
 import { DigitalTwinGemelliDigitali } from "./articles/DigitalTwinGemelliDigitali";
+import { ProgettiOlografiaEventiPhygital } from "./articles/ProgettiOlografiaEventiPhygital";
 import { ProgettiParoleCheCurano } from "./articles/ProgettiParoleCheCurano";
 import { ProgettiSanLazzaro } from "./articles/ProgettiSanLazzaro";
 
@@ -54,6 +55,8 @@ export function LeanLabArticleBody({
       return <ProgettiSanLazzaro />;
     case "progetti-parole-che-curano":
       return <ProgettiParoleCheCurano />;
+    case "progetti-olografia-eventi-phygital":
+      return <ProgettiOlografiaEventiPhygital />;
     case "digital-twin-gemelli-digitali":
       return <DigitalTwinGemelliDigitali />;
     case "ai-act-regole-intelligenza-artificiale":
