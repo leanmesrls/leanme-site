@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 /**
  * Asset in public/assets/leanlab/progetti-olografia-eventi-phygital/
- * SVG sorgente + JPEG rasterizzati. Le grafiche sono rappresentazioni illustrative.
+ * Immagini dimostrative ispirate alla newsletter Behind the Lab (rappresentazioni illustrative).
  */
 const ASSET = "/assets/leanlab/progetti-olografia-eventi-phygital";
 
@@ -82,22 +82,26 @@ const COLLAGE = [
   {
     src: `${ASSET}/collage-remoto.jpg`,
     title: "Postazione remota",
-    alt: "Rappresentazione illustrativa: relatore nella postazione remota con acquisizione audiovisiva.",
+    note: "Londra · acquisizione live",
+    alt: "Rappresentazione illustrativa: relatore in postazione remota con headset, pronto per la trasmissione.",
   },
   {
     src: `${ASSET}/collage-palco.jpg`,
-    title: "Presenza sul palco",
-    alt: "Rappresentazione illustrativa: presenza olografica del relatore integrata sullo spazio scenico.",
+    title: "Presenza olografica",
+    note: "Grandezza naturale sul palco",
+    alt: "Rappresentazione illustrativa: presenza olografica a grandezza naturale integrata nello spazio scenico.",
   },
   {
     src: `${ASSET}/collage-dialogo.jpg`,
     title: "Dialogo live",
-    alt: "Rappresentazione illustrativa: dialogo tra moderatore in sala e relatore riprodotto sul palco.",
+    note: "Moderatore ↔ relatore",
+    alt: "Rappresentazione illustrativa: dialogo sul palco tra moderatrice e presenza olografica del relatore.",
   },
   {
     src: `${ASSET}/collage-regia.jpg`,
     title: "Regia integrata",
-    alt: "Rappresentazione illustrativa: regia tecnica con monitor, mixer e coordinamento audiovisivo.",
+    note: "Audio · video · sync",
+    alt: "Rappresentazione illustrativa: regia tecnica LeanMe con multi-monitor e coordinamento audiovisivo.",
   },
 ] as const;
 
@@ -331,8 +335,8 @@ export function ProgettiOlografiaEventiPhygital() {
       <section aria-label="Hero phygital">
         <Frame
           src={`${ASSET}/hero.jpg`}
-          alt="Rappresentazione illustrativa di un palco congressuale con moderatore presente e relatore riprodotto a grandezza naturale tramite telepresenza olografica."
-          imgClassName="object-cover object-[center_40%]"
+          alt="Rappresentazione illustrativa di un palco congressuale: moderatrice in sala e relatore a grandezza naturale riprodotto con telepresenza olografica."
+          imgClassName="object-cover object-center"
           className="min-h-[560px] rounded-3xl md:min-h-[640px]"
         >
           <div className="relative flex min-h-[560px] flex-col justify-between p-6 md:min-h-[640px] md:p-10">
@@ -428,28 +432,76 @@ export function ProgettiOlografiaEventiPhygital() {
             una percezione di presenza condivisa.
           </p>
         </div>
-        <p className="mt-8 text-2xl font-extrabold tracking-tight text-white md:text-3xl">
+        <div className="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)_minmax(0,1fr)]">
+          <aside className="hidden space-y-8 pt-10 lg:block" aria-hidden>
+            <p className="-rotate-6 font-[cursive] text-lg leading-snug text-[#c4b5fd]">
+              La distanza è fisica.
+              <span className="mt-1 block text-leanme-fuchsia">
+                L&apos;interazione è reale. →
+              </span>
+            </p>
+            <p className="rotate-3 font-[cursive] text-base leading-snug text-[#8adfff]">
+              Due luoghi.
+              <span className="mt-1 block">Un unico palco. ↓</span>
+            </p>
+          </aside>
+
+          <div className="overflow-hidden rounded-2xl border border-white/15 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
+            <div className="flex items-center gap-2 border-b border-black/5 bg-[#f4f4f6] px-4 py-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" aria-hidden />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" aria-hidden />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" aria-hidden />
+              <span className="ml-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-black/40">
+                Behind the Lab · demo
+              </span>
+            </div>
+            <ul className="grid gap-2 bg-white p-2 sm:grid-cols-2 sm:p-3">
+              {COLLAGE.map((item) => (
+                <li key={item.title} className="overflow-hidden rounded-xl bg-black">
+                  <figure>
+                    <div className="relative aspect-[4/3]">
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                      <span
+                        aria-hidden
+                        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.08)_48%,rgba(0,0,0,0.2)_100%)]"
+                      />
+                      <figcaption className="absolute inset-x-0 bottom-0 p-3">
+                        <span className="block text-sm font-extrabold text-white">
+                          {item.title}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8adfff]">
+                          {item.note}
+                        </span>
+                      </figcaption>
+                    </div>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="hidden space-y-8 pt-16 lg:block" aria-hidden>
+            <p className="rotate-6 text-right font-[cursive] text-lg leading-snug text-leanme-fuchsia">
+              ← Non uno schermo.
+              <span className="mt-1 block text-[#c4b5fd]">Una presenza.</span>
+            </p>
+            <p className="-rotate-3 text-right font-[cursive] text-base leading-snug text-[#8adfff]">
+              Regia + scena
+              <span className="mt-1 block text-white/70">nello stesso flusso.</span>
+            </p>
+          </aside>
+        </div>
+        <p className="mt-4 text-center text-sm font-semibold text-white/80 lg:hidden">
           La distanza è fisica.{" "}
           <span className="text-[#8adfff]">L&apos;interazione è reale.</span>
         </p>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-          {COLLAGE.map((item) => (
-            <li key={item.title} className="overflow-hidden rounded-2xl border border-white/10">
-              <Frame
-                src={item.src}
-                alt={item.alt}
-                className="aspect-[4/3]"
-                imgClassName="object-cover"
-              >
-                <span className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="block text-sm font-extrabold text-white">{item.title}</span>
-                </span>
-              </Frame>
-            </li>
-          ))}
-        </ul>
         <p className="mt-3 text-xs text-white/45">
-          Immagini illustrative, facilmente sostituibili con asset fotografici definitivi.
+          Immagini dimostrative ispirate alla newsletter: rappresentazioni illustrative, non
+          fotografie di un evento già realizzato.
         </p>
       </section>
 
