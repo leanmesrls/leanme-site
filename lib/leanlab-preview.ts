@@ -27,6 +27,10 @@ export function leanLabPreviewCtas(article: LeanLabArticle): {
     return { cta: { href: articleHref, label: READ_LABEL } };
   }
 
+  if (article.slug === "olografia-eventi-phygital") {
+    return { cta: { href: articleHref, label: READ_LABEL } };
+  }
+
   if (article.slug === "ai-act-regole-intelligenza-artificiale") {
     return {
       cta: { href: articleHref, label: READ_LABEL },
