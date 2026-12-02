@@ -1,5 +1,54 @@
 [
   {
+    "slug": "christmas-mode-in-arrivo",
+    "category": "vita-in-leanme",
+    "title": "Christmas Mode in arrivo",
+    "excerpt": [
+      "Temporarily fueled by Panettone. A seguire, le nostre chiusure natalizie.",
+      "Lunedì 7 dicembre il laboratorio è chiuso per il test generale di disconnessione. Dal 23 dicembre al 6 gennaio Christmas Mode è on. Riavvio del sistema: 8 gennaio 2027."
+    ],
+    "metaDescription": "LeanMe annuncia le chiusure natalizie del laboratorio: 7 dicembre e dal 23 dicembre al 6 gennaio. Riavvio del sistema l'8 gennaio 2027.",
+    "date": "2026-12-02",
+    "readTime": "1 min",
+    "image": {
+      "src": "/assets/leanlab/newsletter-christmas-mode-in-arrivo.png",
+      "alt": "Vita in LeanMe. Temporarily fueled by Panettone. Christmas Mode in arrivo: chiusure natalizie del laboratorio e riavvio dell'8 gennaio 2027.",
+      "replaceHint": "",
+      "width": 2508,
+      "height": 2508
+    },
+    "author": "LeanMe",
+    "tags": [
+      "Newsletter"
+    ],
+    "bodyTemplate": "newsletter-christmas-mode",
+    "hideDefaultImage": true,
+    "faq": [
+      {
+        "question": "Quando chiude il laboratorio a dicembre?",
+        "answer": "Lunedì 7 dicembre 2026, per il test generale di disconnessione: Slow Flow Monday, laboratorio chiuso."
+      },
+      {
+        "question": "Quanto dura la chiusura natalizia?",
+        "answer": "Dal 23 dicembre 2026 al 6 gennaio 2027. In quei giorni Christmas Mode è on e il laboratorio è chiuso."
+      },
+      {
+        "question": "Quando riparte il sistema?",
+        "answer": "Il riavvio del sistema è fissato all'8 gennaio 2027."
+      },
+      {
+        "question": "E se succede qualcosa di urgente?",
+        "answer": "Come sempre, ci siamo."
+      }
+    ],
+    "inPocheParole": [
+      "Questa pagina di Vita in LeanMe pubblica l'avviso Christmas Mode: le chiusure natalizie del laboratorio LeanMe.",
+      "A dicembre il ritmo si ferma due volte. Lunedì 7 dicembre c'è il test generale di disconnessione, Slow Flow Monday. Dal 23 dicembre al 6 gennaio il laboratorio resta chiuso.",
+      "L'avviso mette le date in chiaro e lascia aperto il canale delle urgenze: se succede qualcosa, come sempre, ci siamo.",
+      "LeanMe è un'Azienda Ibrida: persone in ricarica, agenti AI a riposo, riavvio del sistema l'8 gennaio 2027. Powered by Human Intelligence. Amplified by AI. Per queste feste, temporarily fueled by Panettone."
+    ]
+  },
+  {
     "slug": "olografia-eventi-phygital",
     "category": "progetti-conclusi",
     "title": "PHYGITAL: a distanza, ma sullo stesso palco.",
