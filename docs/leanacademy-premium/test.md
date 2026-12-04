@@ -29,3 +29,9 @@ Eseguiti il 4 dicembre 2026, dopo i test:
 - Sul server di preview locale: homepage, `/lean-academy` con Coming Soon, `/leanlab` e `/lean-human/login` rispondono 200.
 - Le pagine di accesso sono `noindex`. `/lean-academy/area`, `/staff` e `/premium` senza sessione reindirizzano all'accesso.
 - La sitemap pubblica contiene `/lean-academy` e non contiene `/lean-academy/accesso`.
+
+## Riesecuzione con variabili dedicate
+
+Il 4 dicembre 2026, dopo il passaggio a `LEANACADEMY_DATABASE_URL` e `LEANACADEMY_BETTER_AUTH_*`, gli stessi 6 test sono stati rieseguiti sul PostgreSQL locale. Risultato: 6 superati, 0 falliti. `tsc --noEmit` superato. Il seed sintetico è stato eseguito due volte sullo stesso database locale ed è idempotente.
+
+Questi risultati non sono ancora una prova sul progetto Neon. La build completa e il lint non sono stati rilanciati in questo passaggio: l'ultima esecuzione completa resta quella del paragrafo precedente.

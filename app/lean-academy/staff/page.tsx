@@ -10,6 +10,8 @@ import { user } from "@/lib/lean-academy/db/schema";
 import { createPageMetadata } from "@/lib/metadata";
 import { eq } from "drizzle-orm";
 
+export const preferredRegion = "fra1";
+
 export const metadata = createPageMetadata({
   title: "Area staff Lean Academy",
   description: "Area amministrativa provvisoria, riservata a staff e amministratori.",

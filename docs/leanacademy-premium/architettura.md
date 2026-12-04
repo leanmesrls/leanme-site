@@ -34,7 +34,7 @@ Better Auth è indipendente dalla password condivisa di Lean.Human.
 ## Ripristino
 
 1. Conservare un backup del progetto Neon prima di una migration.
-2. Applicare solo le migration in `drizzle/` con `npm run leanacademy:migrate`, usando `DATABASE_URL_UNPOOLED`.
+2. Applicare solo le migration in `drizzle/` con `npm run leanacademy:migrate`, usando `LEANACADEMY_DATABASE_URL_UNPOOLED`.
 3. Non usare sincronizzazioni automatiche dello schema sul database di produzione.
 4. Le migration già applicate non vanno riscritte. Una correzione è una migration nuova.
 5. `drizzle/0001_guards.sql` contiene i trigger. Non va rigenerato da Drizzle Kit.

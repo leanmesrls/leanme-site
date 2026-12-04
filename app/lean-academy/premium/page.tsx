@@ -6,6 +6,8 @@ import { hasPremiumAccess } from "@/lib/lean-academy/access";
 import { auth } from "@/lib/lean-academy/auth";
 import { createPageMetadata } from "@/lib/metadata";
 
+export const preferredRegion = "fra1";
+
 export const metadata = createPageMetadata({
   title: "Contenuti Premium Lean Academy",
   description: "Controllo di accesso ai contenuti Premium. Il catalogo non è pubblicato.",

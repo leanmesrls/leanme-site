@@ -8,6 +8,8 @@ import { createOrganizationAction, signOutAction } from "@/lib/lean-academy/acti
 import { auth } from "@/lib/lean-academy/auth";
 import { createPageMetadata } from "@/lib/metadata";
 
+export const preferredRegion = "fra1";
+
 export const metadata = createPageMetadata({
   title: "Area personale Lean Academy",
   description: "Area personale provvisoria per verificare account, organizzazioni e licenze.",

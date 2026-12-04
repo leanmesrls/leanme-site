@@ -9,6 +9,8 @@ import { getDb } from "@/lib/lean-academy/db/client";
 import { member, organization } from "@/lib/lean-academy/db/schema";
 import { createPageMetadata } from "@/lib/metadata";
 
+export const preferredRegion = "fra1";
+
 export const metadata = createPageMetadata({
   title: "Organizzazione Lean Academy",
   description: "Area aziendale provvisoria, visibile solo ai membri dell'organizzazione.",

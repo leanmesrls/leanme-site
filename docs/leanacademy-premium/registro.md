@@ -31,7 +31,7 @@ Da completare in sviluppo e collaudo, senza bloccare questa fase:
 - Durata commerciale delle licenze.
 - Regole definitive di assegnazione e riassegnazione delle licenze aziendali.
 - Politiche di conservazione dei dati.
-- Progetto Neon `leanacademy-premium` ancora da creare sull'account esistente, dopo conferma che non introduce un costo non previsto.
+- Progetto Neon `leanacademy-premium` da creare sull'account già pagato. Non è un nuovo abbonamento: il consumo di compute e storage del progetto nuovo è misurato sul piano attuale. Con compute fermo a 0,25 CU e spegnimento dopo 5 minuti il collaudo resta minimo. La connessione non è ancora stata verificata, perché le credenziali non sono arrivate.
 
 ## Prossimo passo
 

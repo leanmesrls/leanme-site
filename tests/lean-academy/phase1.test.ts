@@ -22,7 +22,9 @@ loadLocalEnv();
 (process.env as Record<string, string>).NODE_ENV = "test";
 process.env.LEANACADEMY_MAIL_TRANSPORT = "simulate";
 process.env.LEANACADEMY_RATE_LIMIT = "0";
-process.env.BETTER_AUTH_URL = "http://localhost:3011";
+process.env.LEANACADEMY_BETTER_AUTH_URL = "http://localhost:3011";
+process.env.DATABASE_URL = "postgres://wrong:wrong@127.0.0.1:1/not_leanacademy";
+process.env.DATABASE_URL_UNPOOLED = process.env.DATABASE_URL;
 
 const password = "Password-valida-12";
 let auth: Awaited<typeof import("@/lib/lean-academy/auth")>["auth"];
@@ -44,7 +46,7 @@ async function latestMail(recipient: string, template: string) {
 }
 
 before(async () => {
-  migrator = new pg.Pool({ connectionString: process.env.DATABASE_URL_UNPOOLED });
+  migrator = new pg.Pool({ connectionString: process.env.LEANACADEMY_DATABASE_URL_UNPOOLED });
   await migrate(drizzle(migrator), { migrationsFolder: "drizzle" });
   await migrator.query(readFileSync("scripts/lean-academy/grants.sql", "utf8"));
   await migrator.query(`
@@ -381,7 +383,7 @@ test("licenza, posti aziendali e unicità economica sul database", async () => {
   );
   assert.equal(trigger.rowCount, 1);
 
-  const app = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  const app = new pg.Pool({ connectionString: process.env.LEANACADEMY_DATABASE_URL });
   await assert.rejects(() => app.query('DROP TABLE leanacademy."user"'));
   await app.end();
 });

@@ -15,9 +15,9 @@ function loadLocalEnv() {
 }
 
 loadLocalEnv();
-const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+const url = process.env.LEANACADEMY_DATABASE_URL_UNPOOLED || process.env.LEANACADEMY_DATABASE_URL;
 if (!url) {
-  console.error("DATABASE_URL_UNPOOLED mancante");
+  console.error("LEANACADEMY_DATABASE_URL_UNPOOLED mancante");
   process.exit(1);
 }
 

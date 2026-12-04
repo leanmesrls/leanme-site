@@ -1,6 +1,8 @@
 import { AuthPanel } from "@/components/lean-academy/AuthPanel";
 import { createPageMetadata } from "@/lib/metadata";
 
+export const preferredRegion = "fra1";
+
 export const metadata = createPageMetadata({
   title: "Verifica email Lean Academy",
   description: "Conferma l'indirizzo email dell'account LeanAcademy.",

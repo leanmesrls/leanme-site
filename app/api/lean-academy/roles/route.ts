@@ -2,6 +2,7 @@ import { setPlatformRole, type PlatformRole } from "@/lib/lean-academy/access";
 import { auth } from "@/lib/lean-academy/auth";
 
 export const runtime = "nodejs";
+export const preferredRegion = "fra1";
 export const dynamic = "force-dynamic";
 
 const roles = new Set<PlatformRole>(["user", "staff", "admin"]);

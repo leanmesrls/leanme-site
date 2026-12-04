@@ -20,7 +20,9 @@ loadLocalEnv();
 process.env.LEANACADEMY_MAIL_TRANSPORT = "simulate";
 process.env.LEANACADEMY_RATE_LIMIT = "1";
 process.env.LEANACADEMY_SIGNIN_MAX = "2";
-process.env.BETTER_AUTH_URL = "http://localhost:3011";
+process.env.LEANACADEMY_BETTER_AUTH_URL = "http://localhost:3011";
+process.env.DATABASE_URL = "postgres://wrong:wrong@127.0.0.1:1/not_leanacademy";
+process.env.DATABASE_URL_UNPOOLED = process.env.DATABASE_URL;
 
 let auth: Awaited<typeof import("@/lib/lean-academy/auth")>["auth"];
 

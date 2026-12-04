@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { getDb } from "@/lib/lean-academy/db/client";
 import { mailOutbox } from "@/lib/lean-academy/db/schema";
+import { academyBrevoSenderEmail, academyBrevoSenderName } from "@/lib/lean-academy/env";
 
 export type AcademyMail = {
   template: "verify-email" | "reset-password" | "organization-invite" | "security-notice";
@@ -36,8 +37,8 @@ export async function sendAcademyMail(message: AcademyMail) {
   }
 
   const apiKey = process.env.BREVO_API_KEY?.trim();
-  const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim();
-  const senderName = process.env.BREVO_SENDER_NAME?.trim() || "LeanAcademy";
+  const senderEmail = academyBrevoSenderEmail();
+  const senderName = academyBrevoSenderName();
   if (!apiKey || !senderEmail) {
     throw new Error("mail_not_configured");
   }

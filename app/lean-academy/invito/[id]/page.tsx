@@ -6,6 +6,8 @@ import { acceptInvitationAction } from "@/lib/lean-academy/actions";
 import { auth } from "@/lib/lean-academy/auth";
 import { createPageMetadata } from "@/lib/metadata";
 
+export const preferredRegion = "fra1";
+
 export const metadata = createPageMetadata({
   title: "Invito Lean Academy",
   description: "Accetta un invito aziendale personale e monouso.",

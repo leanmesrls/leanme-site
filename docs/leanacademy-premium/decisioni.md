@@ -8,6 +8,9 @@
 - Inviti solo verso il ruolo partecipante. Un secondo referente non si crea da un invito.
 - Le email di prova non escono verso indirizzi reali. Il trasporto simulato è vietato quando `VERCEL_ENV=production`.
 - La 2FA degli amministratori è predisposta e diventa obbligatoria con un flag, prima della pubblicazione.
+- Le variabili di LeanAcademy hanno il prefisso `LEANACADEMY_`. Non si usa `DATABASE_URL`, così un altro database Neon dello stesso account non viene letto per errore.
+- Il database dedicato sta a Francoforte. Le funzioni Vercel del sito restano su Washington (`iad1`); solo le route LeanAcademy Premium chiedono `fra1`.
+- PostgreSQL 17. Il compute di collaudo resta a 0,25 CU con spegnimento automatico. Nessuna replica e nessuna integrazione Neon-Vercel.
 
 ## Ancora aperte
 

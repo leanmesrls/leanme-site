@@ -2,6 +2,8 @@ import { AuthPanel, fieldClass, labelClass, submitClass } from "@/components/lea
 import { resetPasswordAction } from "@/lib/lean-academy/actions";
 import { createPageMetadata } from "@/lib/metadata";
 
+export const preferredRegion = "fra1";
+
 export const metadata = createPageMetadata({
   title: "Nuova password Lean Academy",
   description: "Imposta una nuova password per l'account LeanAcademy.",

@@ -4,6 +4,8 @@ import { AuthPanel, fieldClass, labelClass, submitClass } from "@/components/lea
 import { signUpAction } from "@/lib/lean-academy/actions";
 import { createPageMetadata } from "@/lib/metadata";
 
+export const preferredRegion = "fra1";
+
 export const metadata = createPageMetadata({
   title: "Registrazione Lean Academy",
   description: "Crea un account personale LeanAcademy. Pagina provvisoria di verifica.",

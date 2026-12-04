@@ -8,6 +8,7 @@ import { defaultAc } from "better-auth/plugins/organization/access";
 
 import { getDb } from "@/lib/lean-academy/db/client";
 import { schema } from "@/lib/lean-academy/db/schema";
+import { academyAuthSecret, academyBaseUrl, academyTrustedOrigins } from "@/lib/lean-academy/env";
 import { sendAcademyMail } from "@/lib/lean-academy/mail";
 
 const referente = defaultAc.newRole({
@@ -27,19 +28,16 @@ const partecipante = defaultAc.newRole({
 });
 
 function authSecret() {
-  if (process.env.BETTER_AUTH_SECRET) return process.env.BETTER_AUTH_SECRET;
+  const secret = academyAuthSecret();
+  if (secret) return secret;
   if (process.env.NEXT_PHASE === "phase-production-build") {
     return "build-time-placeholder-not-a-secret";
   }
-  throw new Error("BETTER_AUTH_SECRET mancante");
+  throw new Error("LEANACADEMY_BETTER_AUTH_SECRET mancante");
 }
 
 function baseURL() {
-  return (
-    process.env.BETTER_AUTH_URL ||
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "http://localhost:3011"
-  );
+  return academyBaseUrl();
 }
 
 const signInMax = Number(process.env.LEANACADEMY_SIGNIN_MAX || "10");
@@ -53,11 +51,7 @@ export const auth = betterAuth({
     schema,
     transaction: true,
   }),
-  trustedOrigins: [
-    baseURL(),
-    "http://localhost:3011",
-    "http://127.0.0.1:3011",
-  ],
+  trustedOrigins: academyTrustedOrigins(),
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
