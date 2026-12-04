@@ -1,0 +1,496 @@
+{
+  "series": "MA È VERO CHE…?",
+  "with": "con Luana.AI",
+  "introTitle": "È iniziata la caccia alle streghe digitale?",
+  "intro": [
+    "Stiamo assistendo a un curioso paradosso culturale.",
+    "Un testo particolarmente ben strutturato? Sicuramente ChatGPT.",
+    "Un'immagine particolarmente bella? Probabilmente generata con l'intelligenza artificiale.",
+    "Un progetto realizzato in poco tempo? Evidentemente non era così complesso.",
+    "Se hai utilizzato l'AI? Allora probabilmente di tuo c'è ben poco.",
+    "Velocità, efficienza, capacità di risolvere problemi e padronanza degli strumenti sono sempre state caratteristiche distintive di un bravo professionista. Eppure, nell'era dell'intelligenza artificiale, rischiano paradossalmente di diventare elementi attraverso i quali si tende a sminuire il valore di un lavoro.",
+    "Ma siamo sicuri che questo sia il modo corretto di valutare la professionalità?"
+  ],
+  "video": {
+    "kicker": "MA È VERO CHE…?",
+    "title": "Se l'hai fatto con l'AI, vale di meno?",
+    "description": "In questa videoriflessione Luana.AI parla di stereotipi, pregiudizi, efficienza e valore delle competenze umane nell'era dell'intelligenza artificiale.",
+    "poster": "/assets/leanlab/ai-valore-competenze-professionali-poster.jpg",
+    "posterAlt": "Luana.AI nella sede LeanMe Open Innovation Hub: anteprima della videoriflessione sul valore del lavoro nell'era dell'intelligenza artificiale."
+  },
+  "sections": [
+    {
+      "id": "la-velocita",
+      "title": "1. La velocità non è necessariamente sinonimo di semplicità",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Siamo abituati ad associare il valore di un lavoro al tempo necessario per realizzarlo."
+        },
+        {
+          "type": "p",
+          "text": "Più tempo richiede, più ci sembra complesso. Più rapidamente viene svolto, più siamo portati a considerarlo semplice."
+        },
+        {
+          "type": "p",
+          "text": "Ma questa relazione non è necessariamente corretta."
+        },
+        {
+          "type": "p",
+          "text": "Un professionista esperto può risolvere in pochi minuti un problema che una persona meno esperta impiegherebbe ore ad affrontare."
+        },
+        {
+          "type": "p",
+          "text": "Non perché il problema sia diventato improvvisamente semplice, ma perché il professionista ha acquisito, nel tempo, le competenze necessarie per riconoscerlo, interpretarlo e individuare la soluzione più efficace."
+        },
+        {
+          "type": "p",
+          "text": "Dietro quella rapidità possono esserci anni di studio, formazione, esperienza, sperimentazione, errori e aggiornamento continuo."
+        },
+        {
+          "type": "quote",
+          "text": "Non dovremmo confondere il tempo necessario per acquisire una competenza con il tempo necessario per applicarla."
+        },
+        {
+          "type": "p",
+          "text": "La capacità di svolgere rapidamente un'attività, mantenendo un elevato livello qualitativo, è una competenza professionale. Non un elemento che ne riduce il valore."
+        }
+      ]
+    },
+    {
+      "id": "saper-utilizzare-gli-strumenti",
+      "title": "2. Saper utilizzare gli strumenti è una competenza",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nel corso della storia, l'evoluzione tecnologica ha continuamente trasformato il modo di lavorare."
+        },
+        {
+          "type": "p",
+          "text": "Software di progettazione, fogli di calcolo, strumenti di ricerca, piattaforme collaborative, sistemi di automazione: tutte queste tecnologie hanno permesso ai professionisti di ridurre i tempi operativi, aumentare la precisione e affrontare problemi sempre più complessi."
+        },
+        {
+          "type": "p",
+          "text": "La capacità di conoscere e utilizzare questi strumenti è diventata parte integrante della loro professionalità."
+        },
+        {
+          "type": "p",
+          "text": "L'intelligenza artificiale rappresenta un'ulteriore evoluzione di questo processo."
+        },
+        {
+          "type": "p",
+          "text": "Ma c'è una differenza fondamentale tra avere accesso a uno strumento e possedere le competenze necessarie per utilizzarlo efficacemente."
+        },
+        {
+          "type": "p",
+          "text": "Accedere a un sistema di intelligenza artificiale è semplice. Utilizzarlo in modo professionale richiede invece conoscenze, metodo e capacità critica."
+        },
+        {
+          "type": "p",
+          "text": "Significa:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Conoscere le diverse tecnologie disponibili.",
+            "Comprenderne le potenzialità e i limiti.",
+            "Individuare lo strumento più adatto a uno specifico obiettivo.",
+            "Saper formulare richieste efficaci e fornire il contesto necessario.",
+            "Progettare processi di lavoro integrando strumenti differenti.",
+            "Interpretare, verificare e migliorare i risultati.",
+            "Riconoscere errori, distorsioni e possibili rischi.",
+            "Comprendere quando utilizzare l'AI e quando è preferibile non utilizzarla."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Queste capacità non si acquisiscono semplicemente aprendo un account su una piattaforma di intelligenza artificiale."
+        },
+        {
+          "type": "p",
+          "text": "Richiedono formazione, sperimentazione, aggiornamento e applicazione concreta."
+        },
+        {
+          "type": "strong",
+          "text": "Saper utilizzare l'intelligenza artificiale è una competenza professionale che si aggiunge alle competenze già possedute."
+        }
+      ]
+    },
+    {
+      "id": "la-stessa-macchina-fotografica",
+      "title": "3. La stessa macchina fotografica, dieci fotografie diverse",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Immaginiamo di consegnare la stessa macchina fotografica professionale a dieci persone diverse."
+        },
+        {
+          "type": "p",
+          "text": "Stesso dispositivo. Stesso obiettivo. Stesse funzionalità."
+        },
+        {
+          "type": "p",
+          "text": "Otterremo dieci fotografie identiche?"
+        },
+        {
+          "type": "p",
+          "text": "Ovviamente no."
+        },
+        {
+          "type": "p",
+          "text": "Una persona potrebbe limitarsi a premere il pulsante di scatto. Un fotografo professionista saprebbe invece valutare la luce, scegliere l'inquadratura, gestire la profondità di campo, interpretare il soggetto e costruire un'immagine capace di trasmettere un messaggio."
+        },
+        {
+          "type": "p",
+          "text": "La tecnologia è la stessa, ma il risultato può essere profondamente diverso."
+        },
+        {
+          "type": "p",
+          "text": "La macchina fotografica non annulla il valore del fotografo. Al contrario, uno strumento tecnologicamente avanzato può permettergli di esprimere meglio le proprie capacità."
+        },
+        {
+          "type": "p",
+          "text": "Lo stesso principio può essere applicato all'intelligenza artificiale."
+        },
+        {
+          "type": "p",
+          "text": "Due persone con accesso allo stesso modello di AI, alle stesse funzionalità e persino agli stessi strumenti possono ottenere risultati completamente differenti."
+        },
+        {
+          "type": "p",
+          "text": "A fare la differenza sono le competenze, la visione progettuale, la capacità critica, l'esperienza e la creatività di chi li utilizza."
+        },
+        {
+          "type": "quote",
+          "text": "Due persone con la stessa intelligenza artificiale possono produrre risultati completamente diversi in base a competenze, visione progettuale, capacità critica, esperienza e creatività."
+        },
+        {
+          "type": "strong",
+          "text": "Non è soltanto lo strumento a determinare il risultato, ma la capacità di utilizzarlo per raggiungere un obiettivo."
+        }
+      ]
+    },
+    {
+      "id": "ai-amplifica-competenze-ed-errori",
+      "title": "4. L'AI amplifica le competenze. Ma può amplificare anche gli errori",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L'intelligenza artificiale offre opportunità straordinarie anche a chi desidera acquisire nuove conoscenze o avvicinarsi ad ambiti che non conosce."
+        },
+        {
+          "type": "p",
+          "text": "Può aiutare a comprendere concetti complessi, esplorare alternative, imparare nuove procedure e sviluppare capacità che prima sembravano difficilmente accessibili."
+        },
+        {
+          "type": "p",
+          "text": "Ma esiste una distinzione importante tra ottenere un risultato e possedere le competenze necessarie per valutarlo."
+        },
+        {
+          "type": "p",
+          "text": "Un sistema di AI può generare un testo scientifico apparentemente convincente, un codice informatico, un'analisi economica o una proposta progettuale."
+        },
+        {
+          "type": "p",
+          "text": "Questo non garantisce che il risultato sia corretto, affidabile, sicuro o adeguato al contesto."
+        },
+        {
+          "type": "p",
+          "text": "Un professionista competente dispone di conoscenze che gli permettono di individuare criticità, riconoscere incongruenze, verificare le informazioni e intervenire quando necessario."
+        },
+        {
+          "type": "p",
+          "text": "Chi non possiede ancora quelle competenze potrebbe non essere in grado di riconoscere un errore, soprattutto quando il risultato viene presentato in modo convincente."
+        },
+        {
+          "type": "quote",
+          "text": "L'AI amplifica le competenze di chi la utilizza. In assenza di competenze, può amplificare gli errori e i rischi."
+        },
+        {
+          "type": "p",
+          "text": "Per questo la diffusione dell'intelligenza artificiale non dovrebbe ridurre l'importanza della formazione. Dovrebbe, al contrario, aumentarne il valore."
+        }
+      ]
+    },
+    {
+      "id": "stesso-strumento",
+      "title": "5. Stesso strumento, professionalità differenti",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Consideriamo alcuni esempi concreti."
+        },
+        {
+          "type": "h3",
+          "id": "nella-comunicazione",
+          "text": "Nella comunicazione"
+        },
+        {
+          "type": "p",
+          "text": "Chiunque può chiedere a un sistema di AI di scrivere un post per i social."
+        },
+        {
+          "type": "p",
+          "text": "Un professionista della comunicazione deve però conoscere il pubblico, il posizionamento del brand, il tono di voce, gli obiettivi della campagna e le caratteristiche dei diversi canali."
+        },
+        {
+          "type": "p",
+          "text": "L'AI può accelerare la produzione dei contenuti, ma è la strategia a determinarne la coerenza e l'efficacia."
+        },
+        {
+          "type": "h3",
+          "id": "nello-sviluppo-software",
+          "text": "Nello sviluppo software"
+        },
+        {
+          "type": "p",
+          "text": "Un sistema di intelligenza artificiale può generare codice informatico in pochi secondi."
+        },
+        {
+          "type": "p",
+          "text": "Ma sviluppare un'applicazione significa anche progettare un'architettura, valutare la sicurezza, gestire i dati, prevedere possibili errori, verificare il funzionamento e garantire la manutenibilità del sistema."
+        },
+        {
+          "type": "p",
+          "text": "Generare codice e progettare un software non sono necessariamente la stessa cosa."
+        },
+        {
+          "type": "h3",
+          "id": "ambito-scientifico-sanitario",
+          "text": "In ambito scientifico e sanitario"
+        },
+        {
+          "type": "p",
+          "text": "L'AI può supportare l'analisi delle informazioni, la sintesi della letteratura scientifica e la preparazione di materiali divulgativi."
+        },
+        {
+          "type": "p",
+          "text": "Ma comprendere la qualità delle evidenze, interpretare correttamente i risultati e valutare l'affidabilità delle fonti richiede competenze specifiche."
+        },
+        {
+          "type": "p",
+          "text": "Un contenuto formalmente impeccabile può comunque contenere informazioni scientificamente scorrette."
+        },
+        {
+          "type": "h3",
+          "id": "progettazione-organizzazione",
+          "text": "Nella progettazione e nell'organizzazione aziendale"
+        },
+        {
+          "type": "p",
+          "text": "L'AI può aiutare a costruire procedure, automatizzare attività e individuare possibili soluzioni."
+        },
+        {
+          "type": "p",
+          "text": "Ma comprendere le reali esigenze di un'organizzazione, identificare le criticità, progettare un flusso di lavoro sostenibile e valutarne l'impatto richiede capacità di analisi, esperienza e conoscenza del contesto."
+        },
+        {
+          "type": "p",
+          "text": "In tutti questi casi, l'intelligenza artificiale può rappresentare un importante valore aggiunto."
+        },
+        {
+          "type": "p",
+          "text": "Ma la qualità del risultato dipende anche dalle competenze con cui viene integrata nel processo."
+        }
+      ]
+    },
+    {
+      "id": "valore-efficienza",
+      "title": "6. Il vero valore dell'efficienza",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Immaginiamo due professionisti che devono raggiungere lo stesso obiettivo."
+        },
+        {
+          "type": "p",
+          "text": "Il primo utilizza un processo tradizionale, svolgendo manualmente tutte le attività."
+        },
+        {
+          "type": "p",
+          "text": "Il secondo ha investito tempo nello studio di nuove tecnologie, nella sperimentazione di strumenti di intelligenza artificiale e nella progettazione di processi più efficienti."
+        },
+        {
+          "type": "p",
+          "text": "Entrambi producono un risultato di qualità equivalente, ma il secondo impiega meno tempo."
+        },
+        {
+          "type": "p",
+          "text": "Perché il suo lavoro dovrebbe avere meno valore?"
+        },
+        {
+          "type": "p",
+          "text": "La capacità di ottimizzare un processo è essa stessa una competenza."
+        },
+        {
+          "type": "p",
+          "text": "Individuare strumenti migliori, ridurre le attività ripetitive, automatizzare operazioni e migliorare l'organizzazione del lavoro richiede capacità progettuale."
+        },
+        {
+          "type": "p",
+          "text": "Inoltre, il tempo recuperato può essere investito in attività a maggiore valore aggiunto: ricerca, analisi, creatività, innovazione, verifica della qualità e sviluppo di nuove soluzioni."
+        },
+        {
+          "type": "p",
+          "text": "Naturalmente, essere più veloci non significa automaticamente essere più bravi. La rapidità acquisisce valore quando è accompagnata dalla qualità, dall'affidabilità e dalla responsabilità del risultato."
+        },
+        {
+          "type": "quote",
+          "text": "L'efficienza non è una scorciatoia. Quando nasce dalle competenze, è il risultato di un'evoluzione professionale."
+        }
+      ]
+    },
+    {
+      "id": "oltre-gli-stereotipi",
+      "title": "7. Oltre gli stereotipi: la qualità prima dello strumento",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La diffusione dell'intelligenza artificiale ha introdotto anche nuovi stereotipi."
+        },
+        {
+          "type": "p",
+          "text": "Un testo molto ordinato, un particolare stile di scrittura, l'utilizzo di elenchi puntati, determinate espressioni o una grafica particolarmente curata vengono talvolta interpretati come segnali della presenza dell'AI."
+        },
+        {
+          "type": "p",
+          "text": "Ma queste caratteristiche, da sole, non costituiscono una prova affidabile dell'origine di un contenuto."
+        },
+        {
+          "type": "p",
+          "text": "E soprattutto, sapere che un contenuto è stato realizzato con il supporto dell'intelligenza artificiale non è sufficiente per determinarne il valore."
+        },
+        {
+          "type": "p",
+          "text": "Un contenuto generato con l'AI può essere superficiale, banale o scorretto."
+        },
+        {
+          "type": "p",
+          "text": "Ma può anche essere il risultato di un articolato processo di ricerca, progettazione, confronto, revisione e verifica."
+        },
+        {
+          "type": "p",
+          "text": "Allo stesso modo, un contenuto interamente prodotto senza AI non è necessariamente originale, corretto o di qualità."
+        },
+        {
+          "type": "p",
+          "text": "Questo non significa che l'origine di un contenuto sia sempre irrilevante. Esistono contesti nei quali la trasparenza sull'utilizzo dell'intelligenza artificiale è importante, richiesta o necessaria per rispettare specifici obblighi."
+        },
+        {
+          "type": "p",
+          "text": "La trasparenza, tuttavia, non dovrebbe essere confusa con il pregiudizio."
+        },
+        {
+          "type": "p",
+          "text": "Per valutare un lavoro professionale dovremmo considerare diversi elementi:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "La qualità del risultato.",
+            "La correttezza e l'affidabilità delle informazioni.",
+            "L'adeguatezza rispetto agli obiettivi.",
+            "Le competenze applicate.",
+            "La capacità di progettare e risolvere problemi.",
+            "La responsabilità di chi verifica e approva il risultato.",
+            "L'efficienza del processo attraverso cui è stato realizzato."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lo strumento utilizzato è uno degli elementi del processo, non necessariamente il criterio principale attraverso cui attribuire valore al risultato."
+        }
+      ]
+    },
+    {
+      "id": "professionalita-era-ai",
+      "title": "8. La professionalità nell'era dell'intelligenza artificiale",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L'intelligenza artificiale sta trasformando il concetto stesso di competenza professionale."
+        },
+        {
+          "type": "p",
+          "text": "Accanto alle conoscenze specialistiche, assumono sempre maggiore importanza la capacità di apprendere, integrare tecnologie differenti, progettare nuovi processi, esercitare il pensiero critico e adattarsi al cambiamento."
+        },
+        {
+          "type": "p",
+          "text": "Non si tratta semplicemente di imparare a utilizzare un nuovo software."
+        },
+        {
+          "type": "p",
+          "text": "Si tratta di comprendere come ripensare il proprio modo di lavorare attraverso le opportunità offerte dalla tecnologia."
+        },
+        {
+          "type": "p",
+          "text": "Un professionista che conosce approfonditamente il proprio settore e che investe anche nello studio dell'intelligenza artificiale può acquisire ulteriori capacità, aumentare la propria efficienza e affrontare nuove sfide."
+        },
+        {
+          "type": "p",
+          "text": "La padronanza degli strumenti non diminuisce il valore delle competenze specialistiche. Può contribuire ad ampliarle."
+        },
+        {
+          "type": "p",
+          "text": "Il futuro della professionalità non dipenderà soltanto da ciò che sappiamo fare, ma anche dalla nostra capacità di evolvere, imparare e integrare nuovi strumenti nel nostro lavoro."
+        }
+      ]
+    },
+    {
+      "id": "conclusioni",
+      "title": "Conclusioni – Ripensare il concetto di valore",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Forse è arrivato il momento di ripensare alcuni dei criteri attraverso cui siamo abituati a valutare il lavoro."
+        },
+        {
+          "type": "p",
+          "text": "Il tempo impiegato non è necessariamente proporzionale al valore prodotto."
+        },
+        {
+          "type": "p",
+          "text": "La complessità di un progetto non si misura soltanto dal numero di operazioni svolte manualmente."
+        },
+        {
+          "type": "p",
+          "text": "E l'utilizzo di uno strumento tecnologicamente avanzato non annulla automaticamente il contributo umano."
+        },
+        {
+          "type": "p",
+          "text": "Saper ottenere un risultato di qualità, in meno tempo, utilizzando consapevolmente gli strumenti più efficaci, è un valore aggiunto."
+        },
+        {
+          "type": "strong",
+          "text": "Non un motivo per svalutarlo."
+        },
+        {
+          "type": "quote",
+          "text": "La professionalità non consiste nel rendere difficile ciò che potrebbe essere semplice, ma nel possedere le competenze necessarie per rendere semplice anche ciò che è complesso."
+        },
+        {
+          "type": "p",
+          "text": "È questa la prospettiva attraverso cui, in LeanMe, interpretiamo il rapporto tra intelligenza umana e intelligenza artificiale."
+        },
+        {
+          "type": "p",
+          "text": "Non una contrapposizione, ma un'integrazione di competenze, strumenti e opportunità."
+        }
+      ]
+    },
+    {
+      "id": "e-tu-cosa-ne-pensi",
+      "title": "E tu, cosa ne pensi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Il valore di un lavoro dovrebbe dipendere dal tempo necessario per realizzarlo, dagli strumenti utilizzati o dalla qualità del risultato e dalle competenze che lo hanno reso possibile?"
+        }
+      ]
+    }
+  ],
+  "signoff": [
+    "Powered by Human Intelligence.",
+    "Amplified by AI."
+  ]
+}

@@ -1,5 +1,50 @@
 [
   {
+    "slug": "ai-valore-competenze-professionali",
+    "category": "ricerca-e-innovazione",
+    "title": "Se l'hai fatto con l'AI, vale di meno?",
+    "excerpt": "Se un lavoro viene realizzato rapidamente o con il supporto dell'AI, vale davvero di meno? Una riflessione sul valore delle competenze, della formazione e della capacità di utilizzare consapevolmente gli strumenti tecnologici.",
+    "metaTitle": "Se l'hai fatto con l'AI, vale di meno? | LeanMe",
+    "metaDescription": "L'AI riduce il valore del lavoro o amplifica le competenze umane? Una riflessione su professionalità, efficienza, formazione e cultura digitale.",
+    "date": "2026-12-04",
+    "readTime": "6 min",
+    "image": {
+      "src": "/assets/leanlab/newsletter-ai-valore-competenze-professionali.png",
+      "alt": "Luana.AI presenta una riflessione sul valore delle competenze umane e della professionalità nell'era dell'intelligenza artificiale.",
+      "replaceHint": "",
+      "width": 1024,
+      "height": 1536
+    },
+    "author": "Luana Martuzzi – LeanMe",
+    "tags": [
+      "MA È VERO CHE…?",
+      "Intelligenza artificiale e competenze umane",
+      "Intelligenza artificiale e professionalità",
+      "Valore del lavoro nell'era dell'AI",
+      "Competenze AI",
+      "Cultura digitale",
+      "Efficienza professionale",
+      "Formazione intelligenza artificiale",
+      "Pregiudizi sull'intelligenza artificiale",
+      "Collaborazione Human AI"
+    ],
+    "bodyTemplate": "ai-valore-competenze-professionali",
+    "hideDefaultImage": true,
+    "relatedAcademySlugs": [
+      "ai-valore-competenze-professionali"
+    ],
+    "videoCta": {
+      "href": "/lean-academy/ai-valore-competenze-professionali",
+      "label": "Guarda il video su LeanAcademy"
+    },
+    "inPocheParole": [
+      "Se l'hai fatto con l'AI, vale di meno? è un articolo di Ricerca & Innovazione nel format MA È VERO CHE…?, con Luana.AI. Lo firma Luana Martuzzi.",
+      "Il punto di partenza è un pregiudizio: un lavoro rapido, o fatto con l'intelligenza artificiale, verrebbe considerato meno professionale.",
+      "Il testo distingue il tempo necessario per acquisire una competenza dal tempo necessario per applicarla, e tratta l'uso consapevole degli strumenti come competenza.",
+      "LeanMe legge il rapporto tra intelligenza umana e intelligenza artificiale come integrazione, non come contrapposizione. Powered by Human Intelligence. Amplified by AI."
+    ]
+  },
+  {
     "slug": "christmas-mode-in-arrivo",
     "category": "vita-in-leanme",
     "title": "Christmas Mode in arrivo",

@@ -15,6 +15,7 @@ import { NewsletterChristmasMode } from "./articles/NewsletterChristmasMode";
 import { NewsletterRicercaEpisodio01 } from "./articles/NewsletterRicercaEpisodio01";
 import { NewsletterRicercaEpisodio02 } from "./articles/NewsletterRicercaEpisodio02";
 import { AiActRegoleIntelligenzaArtificiale } from "./articles/AiActRegoleIntelligenzaArtificiale";
+import { AiValoreCompetenzeProfessionali } from "./articles/AiValoreCompetenzeProfessionali";
 import { DigitalTwinGemelliDigitali } from "./articles/DigitalTwinGemelliDigitali";
 import { ProgettiOlografiaEventiPhygital } from "./articles/ProgettiOlografiaEventiPhygital";
 import { ProgettiParoleCheCurano } from "./articles/ProgettiParoleCheCurano";
@@ -64,6 +65,8 @@ export function LeanLabArticleBody({
       return <DigitalTwinGemelliDigitali />;
     case "ai-act-regole-intelligenza-artificiale":
       return <AiActRegoleIntelligenzaArtificiale videoCta={videoCta} />;
+    case "ai-valore-competenze-professionali":
+      return <AiValoreCompetenzeProfessionali videoCta={videoCta} />;
     default:
       return null;
   }

@@ -194,7 +194,8 @@ export type LeanLabArticleBodyTemplate =
   | "progetti-parole-che-curano"
   | "progetti-olografia-eventi-phygital"
   | "digital-twin-gemelli-digitali"
-  | "ai-act-regole-intelligenza-artificiale";
+  | "ai-act-regole-intelligenza-artificiale"
+  | "ai-valore-competenze-professionali";
 
 export interface LeanLabArticleCta {
   /** URL azione (quiz, form, risorsa esterna). */

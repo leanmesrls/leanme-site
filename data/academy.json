@@ -11,6 +11,35 @@
     "description": "Accessibile a tutti. L'intervista radio 2026 in tre episodi, le puntate video, guide, articoli, tutorial, webinar gratuiti e risorse scaricabili.",
     "resources": [
       {
+        "slug": "ai-valore-competenze-professionali",
+        "title": "MA È VERO CHE…? | Se l'hai fatto con l'AI, vale di meno?",
+        "type": "Video",
+        "tag": "Ricerca & Innovazione",
+        "series": "ma-e-vero-che",
+        "description": "In questa videoriflessione Luana.AI parla di stereotipi, pregiudizi, efficienza e valore delle competenze umane nell'era dell'intelligenza artificiale.",
+        "published": true,
+        "image": {
+          "src": "/assets/leanlab/ai-valore-competenze-professionali-poster.jpg",
+          "alt": "Luana.AI nella sede LeanMe Open Innovation Hub: anteprima della videoriflessione sul valore del lavoro nell'era dell'intelligenza artificiale.",
+          "replaceHint": "",
+          "width": 2844,
+          "height": 1464
+        },
+        "video": {
+          "src": "/assets/leanlab/ai-valore-competenze-professionali.mp4",
+          "poster": "/assets/leanlab/ai-valore-competenze-professionali-poster.jpg"
+        },
+        "href": "/lean-academy/ai-valore-competenze-professionali",
+        "articleHref": "/leanlab/articolo/ai-valore-competenze-professionali",
+        "episodeTitle": "Se l'hai fatto con l'AI, vale di meno?",
+        "inPocheParole": [
+          "Questa pagina di Lean Academy ospita la videoriflessione gratuita di Luana.AI nel format MA È VERO CHE…?",
+          "Il tema è il pregiudizio per cui un lavoro fatto in fretta, o con l'intelligenza artificiale, varrebbe di meno.",
+          "Luana.AI parla di stereotipi, efficienza e valore delle competenze umane. Il testo esteso è l'articolo collegato nel LeanLab.",
+          "LeanMe tiene insieme le due pagine: si legge l'approfondimento oppure si guarda la puntata. Powered by Human Intelligence. Amplified by AI."
+        ]
+      },
+      {
         "slug": "intervista-radio-2026-evoluzione",
         "title": "Intervista radio 2026 · 01 L'evoluzione",
         "type": "Podcast",
@@ -338,6 +367,19 @@
           "replaceHint": "",
           "width": 2400,
           "height": 1800
+        }
+      },
+      {
+        "id": "ma-e-vero-che",
+        "title": "MA È VERO CHE…?",
+        "categoryLabel": "Ricerca & Innovazione",
+        "description": "Stereotipi, falsi miti e pregiudizi sull'innovazione tecnologica e sulla cultura digitale. Un format divulgativo con Luana.AI.",
+        "image": {
+          "src": "/assets/leanlab/ai-valore-competenze-professionali-poster.jpg",
+          "alt": "Luana.AI nella sede LeanMe Open Innovation Hub: anteprima della videoriflessione sul valore del lavoro nell'era dell'intelligenza artificiale.",
+          "replaceHint": "",
+          "width": 2844,
+          "height": 1464
         }
       }
     ]
