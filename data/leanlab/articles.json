@@ -9,11 +9,11 @@
     "date": "2026-12-04",
     "readTime": "6 min",
     "image": {
-      "src": "/assets/leanlab/ai-valore-competenze-professionali-cover.png",
-      "alt": "Tavola del format MA È VERO CHE…?: Se l'hai fatto con l'AI, vale di meno? con Luana.AI.",
-      "replaceHint": "REPLACE con la grafica ufficiale di copertina. Alt previsto: Luana.AI presenta una riflessione sul valore delle competenze umane e della professionalità nell'era dell'intelligenza artificiale.",
-      "width": 1600,
-      "height": 1200
+      "src": "/assets/leanlab/newsletter-ai-valore-competenze-professionali.png",
+      "alt": "Luana.AI presenta una riflessione sul valore delle competenze umane e della professionalità nell'era dell'intelligenza artificiale.",
+      "replaceHint": "",
+      "width": 1024,
+      "height": 1536
     },
     "author": "Luana Martuzzi – LeanMe",
     "tags": [

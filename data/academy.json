@@ -19,11 +19,15 @@
         "description": "In questa videoriflessione Luana.AI parla di stereotipi, pregiudizi, efficienza e valore delle competenze umane nell'era dell'intelligenza artificiale.",
         "published": true,
         "image": {
-          "src": "/assets/leanlab/ai-valore-competenze-professionali-cover.png",
-          "alt": "Tavola del format MA È VERO CHE…?: Se l'hai fatto con l'AI, vale di meno? con Luana.AI.",
-          "replaceHint": "REPLACE con l'anteprima video ufficiale. Va usata anche come poster del player quando il file mp4 è disponibile.",
-          "width": 1600,
-          "height": 1200
+          "src": "/assets/leanlab/ai-valore-competenze-professionali-poster.jpg",
+          "alt": "Luana.AI nella sede LeanMe Open Innovation Hub: anteprima della videoriflessione sul valore del lavoro nell'era dell'intelligenza artificiale.",
+          "replaceHint": "",
+          "width": 2844,
+          "height": 1464
+        },
+        "video": {
+          "src": "/assets/leanlab/ai-valore-competenze-professionali.mp4",
+          "poster": "/assets/leanlab/ai-valore-competenze-professionali-poster.jpg"
         },
         "href": "/lean-academy/ai-valore-competenze-professionali",
         "articleHref": "/leanlab/articolo/ai-valore-competenze-professionali",
@@ -371,11 +375,11 @@
         "categoryLabel": "Ricerca & Innovazione",
         "description": "Stereotipi, falsi miti e pregiudizi sull'innovazione tecnologica e sulla cultura digitale. Un format divulgativo con Luana.AI.",
         "image": {
-          "src": "/assets/leanlab/ai-valore-competenze-professionali-cover.png",
-          "alt": "Tavola del format MA È VERO CHE…?: Se l'hai fatto con l'AI, vale di meno? con Luana.AI.",
-          "replaceHint": "REPLACE con l'anteprima video ufficiale.",
-          "width": 1600,
-          "height": 1200
+          "src": "/assets/leanlab/ai-valore-competenze-professionali-poster.jpg",
+          "alt": "Luana.AI nella sede LeanMe Open Innovation Hub: anteprima della videoriflessione sul valore del lavoro nell'era dell'intelligenza artificiale.",
+          "replaceHint": "",
+          "width": 2844,
+          "height": 1464
         }
       }
     ]
