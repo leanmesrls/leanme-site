@@ -1,5 +1,82 @@
 [
   {
+    "slug": "la-salute-passa-anche-dalle-parole",
+    "category": "progetti-conclusi",
+    "title": "La salute passa anche dalle parole.",
+    "excerpt": [
+      "Behind the Lab. Comunicazione | Salute & prevenzione.",
+      "Per SYNLAB abbiamo progettato videopillole, percorsi tematici e materiali coordinati per promuovere la salute in azienda."
+    ],
+    "metaTitle": "La salute passa anche dalle parole | Behind the Lab – SYNLAB",
+    "metaDescription": "Come LeanMe ha progettato per SYNLAB contenuti di comunicazione sanitaria: videopillole, percorsi tematici e materiali coordinati per la prevenzione in azienda.",
+    "date": "2026-12-13",
+    "readTime": "8 min",
+    "image": {
+      "src": "/assets/leanlab/progetti-synlab-salute-comunicazione/newsletter.jpg",
+      "alt": "Newsletter Behind the Lab: La salute passa anche dalle parole. Progetto SYNLAB di comunicazione sanitaria LeanMe.",
+      "replaceHint": "",
+      "width": 682,
+      "height": 1024
+    },
+    "author": "LeanMe – Open Innovation Hub",
+    "tags": [
+      "Progetti",
+      "Behind the Lab",
+      "Comunicazione sanitaria",
+      "Salute e prevenzione",
+      "SYNLAB",
+      "Videopillole",
+      "Medicina del lavoro",
+      "Graphic design",
+      "Video production",
+      "Comunicazione integrata"
+    ],
+    "bodyTemplate": "progetti-synlab-salute-comunicazione",
+    "hideDefaultImage": true,
+    "cta": {
+      "href": "/prenota-consulenza",
+      "label": "Parliamone"
+    },
+    "relatedLinks": [
+      {
+        "href": "/leanlab/articolo/le-parole-che-curano",
+        "label": "Le parole che curano"
+      },
+      {
+        "href": "/leanlab/articolo/poliambulatorio-privato-san-lazzaro",
+        "label": "Poliambulatorio San Lazzaro"
+      },
+      {
+        "href": "/prenota-consulenza",
+        "label": "Parliamone"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Di che cosa parla l'articolo Behind the Lab su SYNLAB?",
+        "answer": "Racconta il progetto di comunicazione sanitaria sviluppato da LeanMe per SYNLAB: videopillole, percorsi tematici di salute e materiali grafici coordinati per promuovere prevenzione e benessere in azienda."
+      },
+      {
+        "question": "Cosa distingue una videopillola sanitaria da un video generico?",
+        "answer": "È un contenuto progettato per un pubblico specifico, con struttura narrativa, linguaggio adeguato, gerarchia delle informazioni e layout grafico che orienta e rafforza i messaggi chiave."
+      },
+      {
+        "question": "Quali competenze integra il metodo LeanMe in questo progetto?",
+        "answer": "Sei aree: competenza scientifica, analisi del pubblico, strategia comunicativa, video production, graphic design e comunicazione integrata."
+      },
+      {
+        "question": "A quali contesti si può applicare questo approccio?",
+        "answer": "Programmi aziendali di salute, campagne di sensibilizzazione, comunicazione per centri medici, società scientifiche, associazioni di pazienti, materiali a supporto dei percorsi di cura e contenuti educativi."
+      }
+    ],
+    "inPocheParole": [
+      "La salute passa anche dalle parole è un articolo della rubrica Progetti – Behind the Lab sul progetto di comunicazione sanitaria sviluppato da LeanMe per SYNLAB.",
+      "Sempre più aziende vogliono offrire ai lavoratori informazioni sulla prevenzione, ma comunicare la salute richiede linguaggio, formato e strumenti adatti, senza perdere il rigore scientifico.",
+      "LeanMe ha integrato videopillole, percorsi tematici e materiali grafici coordinati in un unico ecosistema, con un metodo basato su sei competenze: dalla scienza alla produzione multimediale.",
+      "La comunicazione settoriale non si improvvisa: si progetta a partire dal messaggio, dal pubblico e dall'obiettivo. Powered by Human Intelligence. Amplified by AI."
+    ]
+  },
+  {
     "slug": "ai-valore-competenze-professionali",
     "category": "ricerca-e-innovazione",
     "title": "Se l'hai fatto con l'AI, vale di meno?",

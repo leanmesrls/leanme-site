@@ -20,6 +20,7 @@ import { DigitalTwinGemelliDigitali } from "./articles/DigitalTwinGemelliDigital
 import { ProgettiOlografiaEventiPhygital } from "./articles/ProgettiOlografiaEventiPhygital";
 import { ProgettiParoleCheCurano } from "./articles/ProgettiParoleCheCurano";
 import { ProgettiSanLazzaro } from "./articles/ProgettiSanLazzaro";
+import { ProgettiSynlabSaluteComunicazione } from "./articles/ProgettiSynlabSaluteComunicazione";
 
 interface LeanLabArticleBodyProps {
   template: LeanLabArticleBodyTemplate;
@@ -61,6 +62,8 @@ export function LeanLabArticleBody({
       return <ProgettiParoleCheCurano />;
     case "progetti-olografia-eventi-phygital":
       return <ProgettiOlografiaEventiPhygital />;
+    case "progetti-synlab-salute-comunicazione":
+      return <ProgettiSynlabSaluteComunicazione />;
     case "digital-twin-gemelli-digitali":
       return <DigitalTwinGemelliDigitali />;
     case "ai-act-regole-intelligenza-artificiale":
