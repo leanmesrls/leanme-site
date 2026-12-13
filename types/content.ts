@@ -193,6 +193,7 @@ export type LeanLabArticleBodyTemplate =
   | "progetti-san-lazzaro"
   | "progetti-parole-che-curano"
   | "progetti-olografia-eventi-phygital"
+  | "progetti-synlab-salute-comunicazione"
   | "digital-twin-gemelli-digitali"
   | "ai-act-regole-intelligenza-artificiale"
   | "ai-valore-competenze-professionali";
