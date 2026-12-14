@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 
 /**
  * Asset in public/assets/leanlab/progetti-synlab-salute-comunicazione/
- * Anteprima ufficiale = newsletter Behind the Lab (SYNLAB).
+ * Card listing: newsletter.jpg (intera).
+ * Articolo: hero-monitor.jpg (mockup Prevenzione Prostata) +
+ * sezione-strumenti-metodo.jpg (videopillole → metodo LeanMe).
  */
 const ASSET = "/assets/leanlab/progetti-synlab-salute-comunicazione";
 
@@ -184,11 +186,11 @@ export function ProgettiSynlabSaluteComunicazione() {
             </p>
             <p className="mt-4 text-sm text-white/55">Progetto SYNLAB · LeanMe</p>
           </div>
-          <figure className="w-full max-w-sm shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-[0_20px_50px_rgba(0,0,0,0.45)] lg:max-w-xs">
+          <figure className="w-full max-w-md shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-[0_20px_50px_rgba(0,0,0,0.45)] lg:max-w-sm">
             <img
-              src={`${ASSET}/newsletter.jpg`}
-              alt="Anteprima newsletter Behind the Lab: progetto SYNLAB, comunicazione salute e prevenzione in azienda."
-              className="h-auto w-full object-cover object-top"
+              src={`${ASSET}/hero-monitor.jpg`}
+              alt="Videopillola SYNLAB: mockup del monitor con la puntata Prevenzione Prostata."
+              className="h-auto w-full object-cover object-center"
             />
           </figure>
         </div>
@@ -513,16 +515,16 @@ export function ProgettiSynlabSaluteComunicazione() {
         </p>
       </section>
 
-      {/* Newsletter full */}
+      {/* Ritaglio newsletter: strumenti + metodo */}
       <figure>
         <img
-          src={`${ASSET}/newsletter.jpg`}
-          alt="Newsletter Behind the Lab completa: La salute passa anche dalle parole. Progetto SYNLAB di comunicazione sanitaria LeanMe."
-          className="h-auto w-full rounded-2xl"
+          src={`${ASSET}/sezione-strumenti-metodo.jpg`}
+          alt="Dal progetto SYNLAB: videopillole informative, percorsi tematici, flyer coordinati, comunicazione integrata e il metodo LeanMe."
+          className="h-auto w-full rounded-2xl bg-white"
         />
         <figcaption className="mt-3 text-sm text-white/55">
-          Newsletter ufficiale Behind the Lab — Progetti · Comunicazione | Salute &amp;
-          prevenzione.
+          Strumenti del progetto e metodo LeanMe — dal ritaglio della newsletter Behind the
+          Lab.
         </figcaption>
       </figure>
 
