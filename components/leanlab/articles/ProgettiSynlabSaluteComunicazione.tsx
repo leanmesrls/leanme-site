@@ -6,8 +6,8 @@ import type { ReactNode } from "react";
 /**
  * Asset in public/assets/leanlab/progetti-synlab-salute-comunicazione/
  * Card listing: newsletter.jpg (intera).
- * Articolo: hero-monitor.jpg (mockup Prevenzione Prostata) +
- * sezione-strumenti-metodo.jpg (videopillole → metodo LeanMe).
+ * Articolo: hero-monitor-bg.jpg (sfondo full-bleed Prevenzione Prostata) +
+ * sezione-strumenti-metodo-closing.jpg (videopillole → metodo LeanMe, con padding).
  */
 const ASSET = "/assets/leanlab/progetti-synlab-salute-comunicazione";
 
@@ -162,37 +162,36 @@ function QuoteBar({ children }: { children: ReactNode }) {
 export function ProgettiSynlabSaluteComunicazione() {
   return (
     <article className="space-y-14 md:space-y-20">
-      {/* Hero */}
+      {/* Hero full-bleed: Prevenzione Prostata come sfondo dietro il titolo */}
       <section
         aria-label="Behind the Lab – comunicazione salute"
-        className="overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_15%_10%,#3a1848_0%,#120814_42%,#050308_100%)]"
+        className="relative isolate min-h-[420px] overflow-hidden rounded-3xl border border-white/10 bg-[#06020c] md:min-h-[520px] lg:min-h-[560px]"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(5,2,10,0.88) 0%, rgba(5,2,10,0.55) 40%, rgba(5,2,10,0.15) 65%, rgba(5,2,10,0.35) 100%), url(${ASSET}/hero-monitor-bg.jpg)`,
+          backgroundSize: "cover",
+          backgroundPosition: "right center",
+          backgroundRepeat: "no-repeat",
+        }}
       >
-        <div className="flex flex-col justify-between gap-8 p-6 md:min-h-[420px] md:p-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <div className="flex flex-wrap gap-2">
-              <p className="inline-flex rounded-full bg-[#0c0614]/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#c4b5fd] ring-1 ring-[#7c4dff]/80">
-                Progetti – Behind the Lab
-              </p>
-              <p className="inline-flex rounded-full bg-black/55 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#ff8ac4] ring-1 ring-leanme-fuchsia/50">
-                Comunicazione | Salute &amp; prevenzione
-              </p>
-            </div>
-            <h2 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-white md:text-5xl lg:text-6xl">
+        <div className="relative z-10 flex min-h-[420px] flex-col justify-between p-6 md:min-h-[520px] md:p-10 lg:min-h-[560px]">
+          <div className="flex flex-wrap gap-2">
+            <p className="inline-flex rounded-full bg-[#0c0614]/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#c4b5fd] ring-1 ring-[#7c4dff]/80">
+              Progetti – Behind the Lab
+            </p>
+            <p className="inline-flex rounded-full bg-black/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#ff8ac4] ring-1 ring-leanme-fuchsia/50">
+              Comunicazione | Salute &amp; prevenzione
+            </p>
+          </div>
+          <div className="max-w-xl lg:max-w-2xl">
+            <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] md:text-5xl lg:text-6xl">
               La salute passa anche{" "}
               <span className="text-leanme-fuchsia">dalle parole.</span>
             </h2>
-            <p className="mt-5 max-w-xl text-base font-semibold text-white/85 md:text-lg">
+            <p className="mt-5 max-w-lg text-base font-semibold text-white/90 md:text-lg">
               Informare è importante. Farsi capire è fondamentale.
             </p>
             <p className="mt-4 text-sm text-white/55">Progetto SYNLAB · LeanMe</p>
           </div>
-          <figure className="w-full max-w-md shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-[0_20px_50px_rgba(0,0,0,0.45)] lg:max-w-sm">
-            <img
-              src={`${ASSET}/hero-monitor.jpg`}
-              alt="Videopillola SYNLAB: mockup del monitor con la puntata Prevenzione Prostata."
-              className="h-auto w-full object-cover object-center"
-            />
-          </figure>
         </div>
       </section>
 
@@ -515,14 +514,14 @@ export function ProgettiSynlabSaluteComunicazione() {
         </p>
       </section>
 
-      {/* Ritaglio newsletter: strumenti + metodo */}
-      <figure>
+      {/* Chiusura visuale: strumenti + metodo (padding generoso, non a filo) */}
+      <figure className="overflow-hidden rounded-3xl border border-white/10 bg-[#f4f3f7] px-4 pb-4 pt-6 md:px-8 md:pb-6 md:pt-10">
         <img
-          src={`${ASSET}/sezione-strumenti-metodo.jpg`}
+          src={`${ASSET}/sezione-strumenti-metodo-closing.jpg`}
           alt="Dal progetto SYNLAB: videopillole informative, percorsi tematici, flyer coordinati, comunicazione integrata e il metodo LeanMe."
-          className="h-auto w-full rounded-2xl bg-white"
+          className="mx-auto h-auto w-full max-w-4xl"
         />
-        <figcaption className="mt-3 text-sm text-white/55">
+        <figcaption className="mt-5 px-1 text-sm text-[#1c1230]/65 md:px-2">
           Strumenti del progetto e metodo LeanMe — dal ritaglio della newsletter Behind the
           Lab.
         </figcaption>
