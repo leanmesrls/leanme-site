@@ -1,0 +1,240 @@
+{
+  "path": "/future-cookie",
+  "unlockAt": "2027-01-01T00:00:00+01:00",
+  "timezone": "Europe/Rome",
+  "seo": {
+    "title": "The Future Cookie 2027 | Sblocca il tuo superpotere con LeanMe",
+    "description": "Il futuro non si predice. Si progetta. Scegli il tuo buon proposito professionale per il 2027, sblocca il tuo superpotere con LeanMe e crea la tua card personalizzata da condividere.",
+    "keywords": [
+      "The Future Cookie",
+      "LeanMe",
+      "2027",
+      "buon proposito",
+      "superpotere",
+      "Open Innovation Hub",
+      "My2027Commitment"
+    ]
+  },
+  "hashtags": ["#LeanMe", "#My2027Commitment"],
+  "siteLabel": "www.leanme.it",
+  "siteUrl": "https://www.leanme.it",
+  "campaign": "THE FUTURE COOKIE // 2027",
+  "edition": "2027 — MAKE IT HAPPEN.",
+  "claim": "Il futuro non si predice. Si progetta.",
+  "companyClaim": "Powered by Human Intelligence. Amplified by AI.",
+  "presents": "LEANME PRESENTS",
+  "title": "THE FUTURE COOKIE",
+  "locked": {
+    "ready": "Il tuo regalo è quasi pronto.",
+    "lines": [
+      "Non si scarta a Natale.",
+      "Non si trova sotto l'albero.",
+      "E non richiede nemmeno un aggiornamento software."
+    ],
+    "unlockDateLabel": "UNLOCK DATE: 01.01.2027",
+    "units": {
+      "days": "GIORNI",
+      "hours": "ORE",
+      "minutes": "MINUTI",
+      "seconds": "SECONDI"
+    }
+  },
+  "open": {
+    "lead": "Non possiamo prevedere il tuo futuro.",
+    "follow": "Ma possiamo aiutarti a scegliere come costruirlo.",
+    "cta": "APRI IL TUO BISCOTTO",
+    "fortune": [
+      "Quest'anno niente predizioni.",
+      "Il tuo futuro lo scegli tu.",
+      "LeanMe ti invita a sbloccare un superpotere e a trasformarlo in un buon proposito professionale per il 2027."
+    ],
+    "next": "SCOPRI I SUPERPOTERI"
+  },
+  "choose": {
+    "title": "QUALE SUPERPOTERE VUOI SBLOCCARE NEL 2027?",
+    "subtitle": "15 superpoteri.\n15 buoni propositi.\nUn futuro da progettare.",
+    "cta": "QUESTO È IL MIO BUON PROPOSITO"
+  },
+  "commit": {
+    "title": "PRENDIAMO QUESTO IMPEGNO INSIEME?",
+    "lines": [
+      "Le idee diventano progetti.",
+      "I buoni propositi diventano impegni."
+    ],
+    "invite": "LeanMe ti invita a fare il primo passo verso il tuo 2027.",
+    "nameLabel": "Come ti chiami?",
+    "nameHint": "Nome, oppure nome e cognome. Nessuna email, nessuna registrazione.",
+    "cta": "SBLOCCA IL MIO SUPERPOTERE",
+    "unlocked": "SUPERPOTERE 2027 SBLOCCATO DA LEANME!"
+  },
+  "share": {
+    "title": "IL TUO SUPERPOTERE È SBLOCCATO.",
+    "subtitle": "ORA TRASFORMALO IN UN IMPEGNO.",
+    "body": "Condividi il tuo buon proposito per il 2027 e invita altre persone a sbloccare il proprio superpotere.",
+    "hashtagHint": "Ricordati di utilizzare gli hashtag #LeanMe e #My2027Commitment, così potremo ritrovare anche il tuo impegno!",
+    "download": "SCARICA LA TUA CARD",
+    "share": "CONDIVIDI IL TUO IMPEGNO",
+    "copy": "COPIA IL TESTO DEL POST",
+    "again": "SCEGLI UN ALTRO SUPERPOTERE",
+    "copied": "Testo copiato negli appunti.",
+    "downloaded": "Card scaricata.",
+    "shared": "Condivisione avviata.",
+    "shareFallback": "Condivisione nativa non disponibile: scarica la card e copia il testo del post."
+  },
+  "finale": {
+    "line1": "IL FUTURO NON SI PREDICE.",
+    "line2": "SI PROGETTA.",
+    "start": "Il tuo superpotere è soltanto l'inizio.",
+    "concrete": "Ora sta a te trasformarlo in qualcosa di concreto.",
+    "wish": "Buon 2027, dal laboratorio LeanMe.",
+    "claimHuman": "Powered by Human Intelligence.",
+    "claimAi": "Amplified by AI."
+  },
+  "card": {
+    "kicker": "THE FUTURE COOKIE // 2027",
+    "unlocked": "SUPERPOTERE SBLOCCATO DA LEANME",
+    "purposeLabel": "IL MIO BUON PROPOSITO PER IL 2027",
+    "together": "Un impegno preso insieme a LeanMe."
+  },
+  "name": {
+    "min": 2,
+    "max": 40
+  },
+  "superpowers": [
+    {
+      "id": "efficienza",
+      "name": "EFFICIENZA",
+      "commitment": "Automatizzerò le attività ripetitive.",
+      "claim": "Più tempo per ciò che conta.",
+      "color": "#00D4FF",
+      "colorName": "Azzurro elettrico",
+      "pattern": "circuit"
+    },
+    {
+      "id": "tempo",
+      "name": "TEMPO",
+      "commitment": "Eliminerò le riunioni inutili.",
+      "claim": "Meno riunioni, più risultati.",
+      "color": "#E0B84A",
+      "colorName": "Oro",
+      "pattern": "orbit"
+    },
+    {
+      "id": "fiducia",
+      "name": "FIDUCIA",
+      "commitment": "Imparerò a delegare.",
+      "claim": "Insieme si va più lontano.",
+      "color": "#3DDC84",
+      "colorName": "Verde",
+      "pattern": "nodes"
+    },
+    {
+      "id": "curiosita",
+      "name": "CURIOSITÀ",
+      "commitment": "Imparerò qualcosa di nuovo ogni mese.",
+      "claim": "Non smettere di imparare.",
+      "color": "#B388FF",
+      "colorName": "Viola",
+      "pattern": "constellation"
+    },
+    {
+      "id": "innovazione",
+      "name": "INNOVAZIONE",
+      "commitment": "Trasformerò l'AI in una vera alleata.",
+      "claim": "Human + AI.",
+      "color": "#E6007E",
+      "colorName": "Fucsia",
+      "pattern": "hex"
+    },
+    {
+      "id": "creativita",
+      "name": "CREATIVITÀ",
+      "commitment": "Darò più spazio alle idee e meno alla burocrazia.",
+      "claim": "Make room for ideas.",
+      "color": "#FF4DB8",
+      "colorName": "Fucsia",
+      "pattern": "stroke"
+    },
+    {
+      "id": "focus",
+      "name": "FOCUS",
+      "commitment": "Farò meno cose, ma le farò meglio.",
+      "claim": "Less, but better.",
+      "color": "#2979FF",
+      "colorName": "Blu elettrico",
+      "pattern": "rings"
+    },
+    {
+      "id": "coraggio",
+      "name": "CORAGGIO",
+      "commitment": "Trasformerò almeno un'idea in un progetto concreto.",
+      "claim": "Make it happen.",
+      "color": "#FF9100",
+      "colorName": "Arancione",
+      "pattern": "chevron"
+    },
+    {
+      "id": "equilibrio",
+      "name": "EQUILIBRIO",
+      "commitment": "Lavorerò meglio, non necessariamente di più.",
+      "claim": "Work smarter. Live better.",
+      "color": "#C6FF00",
+      "colorName": "Verde lime",
+      "pattern": "wave"
+    },
+    {
+      "id": "cambiamento",
+      "name": "CAMBIAMENTO",
+      "commitment": "Smetterò di dire «Abbiamo sempre fatto così».",
+      "claim": "Change starts here.",
+      "color": "#FF3B4E",
+      "colorName": "Rosso",
+      "pattern": "shift"
+    },
+    {
+      "id": "semplificazione",
+      "name": "SEMPLIFICAZIONE",
+      "commitment": "Renderò semplice almeno una cosa complicata.",
+      "claim": "Keep it simple.",
+      "color": "#1DE9B6",
+      "colorName": "Turchese",
+      "pattern": "grid"
+    },
+    {
+      "id": "pensiero-critico",
+      "name": "PENSIERO CRITICO",
+      "commitment": "Farò più domande e darò meno cose per scontate.",
+      "claim": "Question everything.",
+      "color": "#D946EF",
+      "colorName": "Viola",
+      "pattern": "asks"
+    },
+    {
+      "id": "umanita",
+      "name": "UMANITÀ",
+      "commitment": "Metterò le persone prima della tecnologia.",
+      "claim": "Human first. Always.",
+      "color": "#FF7AB8",
+      "colorName": "Rosa",
+      "pattern": "people"
+    },
+    {
+      "id": "sperimentazione",
+      "name": "SPERIMENTAZIONE",
+      "commitment": "Mi concederò il lusso di sbagliare e riprovare.",
+      "claim": "Test. Learn. Repeat.",
+      "color": "#FFE14A",
+      "colorName": "Giallo",
+      "pattern": "sparks"
+    },
+    {
+      "id": "benessere",
+      "name": "BENESSERE",
+      "commitment": "Investirò il tempo risparmiato in ciò che conta davvero.",
+      "claim": "Make time matter.",
+      "color": "#2DD4BF",
+      "colorName": "Verde acqua",
+      "pattern": "breath"
+    }
+  ]
+}

@@ -78,6 +78,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   };
 
+  const futureCookieRoute = {
+    url: `${baseUrl}/future-cookie`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  };
+
   const prenotaConsulenzaRoute = {
     url: `${baseUrl}/prenota-consulenza`,
     lastModified: new Date(),
@@ -119,6 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticRoutes,
     newsletterRoute,
     rebuildRoute,
+    futureCookieRoute,
     prenotaConsulenzaRoute,
     vcardsRoute,
     ...vcardsPersonRoutes,
