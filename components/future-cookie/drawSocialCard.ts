@@ -173,6 +173,123 @@ function drawTornPaper(
   ctx.fill();
 }
 
+function drawSpark(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+  color: string
+) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(x, y - size);
+  ctx.lineTo(x, y + size);
+  ctx.moveTo(x - size, y);
+  ctx.lineTo(x + size, y);
+  ctx.stroke();
+  ctx.globalAlpha = 0.7;
+  ctx.beginPath();
+  ctx.moveTo(x - size * 0.42, y - size * 0.42);
+  ctx.lineTo(x + size * 0.42, y + size * 0.42);
+  ctx.moveTo(x + size * 0.42, y - size * 0.42);
+  ctx.lineTo(x - size * 0.42, y + size * 0.42);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawCorner(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  scaleX: number,
+  scaleY: number
+) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scaleX, scaleY);
+  ctx.strokeStyle = "#f3d48a";
+  ctx.lineWidth = 4;
+  ctx.lineCap = "square";
+  ctx.beginPath();
+  ctx.moveTo(0, 34);
+  ctx.lineTo(0, 0);
+  ctx.lineTo(34, 0);
+  ctx.stroke();
+  ctx.fillStyle = "#e6007e";
+  ctx.beginPath();
+  ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawFrame(ctx: CanvasRenderingContext2D) {
+  ctx.save();
+  ctx.strokeStyle = "#e0b84a";
+  ctx.lineWidth = 7;
+  roundRect(ctx, 22, 22, SIZE - 44, SIZE - 44, 26);
+  ctx.stroke();
+
+  ctx.strokeStyle = "#e6007e";
+  ctx.lineWidth = 2.5;
+  roundRect(ctx, 38, 38, SIZE - 76, SIZE - 76, 18);
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgb(243 212 138 / 0.45)";
+  ctx.lineWidth = 1.5;
+  roundRect(ctx, 48, 48, SIZE - 96, SIZE - 96, 14);
+  ctx.stroke();
+
+  drawCorner(ctx, 58, 58, 1, 1);
+  drawCorner(ctx, SIZE - 58, 58, -1, 1);
+  drawCorner(ctx, 58, SIZE - 58, 1, -1);
+  drawCorner(ctx, SIZE - 58, SIZE - 58, -1, -1);
+
+  const dots = [180, 300, 420, 660, 780, 900];
+  ctx.fillStyle = "#f3d48a";
+  for (const x of dots) {
+    ctx.beginPath();
+    ctx.arc(x, 30, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, SIZE - 30, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  for (const y of dots) {
+    ctx.beginPath();
+    ctx.arc(30, y, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(SIZE - 30, y, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  drawSpark(ctx, 92, 168, 11, "#f3d48a");
+  drawSpark(ctx, SIZE - 92, 168, 9, "#e6007e");
+  drawSpark(ctx, 108, 930, 8, "#e6007e");
+  drawSpark(ctx, SIZE - 104, 918, 12, "#f3d48a");
+  ctx.restore();
+}
+
+function drawCrumbs(ctx: CanvasRenderingContext2D) {
+  const crumbs = [
+    [248, 812, 5],
+    [268, 836, 3.5],
+    [236, 858, 4],
+    [286, 790, 3],
+  ] as const;
+  ctx.save();
+  ctx.fillStyle = "#d7a15a";
+  for (const [x, y, r] of crumbs) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * 0.72, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 function drawBrokenCookie(
   ctx: CanvasRenderingContext2D,
   cookie: HTMLImageElement,
@@ -269,56 +386,39 @@ export async function drawSocialCard(options: {
   ctx.fillStyle = goldGlow;
   ctx.fillRect(0, 0, SIZE, SIZE);
 
-  ctx.save();
-  ctx.strokeStyle = "#e6007e";
-  ctx.globalAlpha = 0.55;
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(20, 40);
-  ctx.lineTo(90, 150);
-  ctx.moveTo(1040, 20);
-  ctx.lineTo(980, 120);
-  ctx.stroke();
-  ctx.restore();
+  const vignette = ctx.createRadialGradient(540, 540, 280, 540, 540, 760);
+  vignette.addColorStop(0, "transparent");
+  vignette.addColorStop(1, "rgb(0 0 0 / 0.38)");
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, SIZE, SIZE);
 
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
-  ctx.font = `800 40px ${sans}`;
-  ctx.fillText("THE FUTURE COOKIE", 455, 78);
+  ctx.font = `800 38px ${sans}`;
+  ctx.fillText("THE FUTURE COOKIE", 468, 108);
   ctx.fillStyle = "#e6007e";
-  ctx.fillText("// 2027", 748, 78);
-  ctx.strokeStyle = "#f3d48a";
-  ctx.lineWidth = 3;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(930, 42);
-  ctx.lineTo(948, 28);
-  ctx.moveTo(948, 52);
-  ctx.lineTo(972, 42);
-  ctx.moveTo(952, 68);
-  ctx.lineTo(976, 66);
-  ctx.stroke();
+  ctx.fillText("// 2027", 742, 108);
 
-  const banner = ctx.createLinearGradient(120, 0, 960, 0);
+  const banner = ctx.createLinearGradient(140, 0, 940, 0);
   banner.addColorStop(0, "#f0d27a");
   banner.addColorStop(1, "#c9962e");
   ctx.fillStyle = banner;
-  roundRect(ctx, 118, 104, 844, 64, 8);
+  roundRect(ctx, 148, 132, 784, 60, 10);
   ctx.fill();
-  drawLock(ctx, 168, 136);
+  drawLock(ctx, 196, 162);
   ctx.fillStyle = "#1a1204";
-  ctx.font = `800 26px ${sans}`;
+  ctx.font = `800 24px ${sans}`;
   ctx.fillText(
     many ? FUTURE_COOKIE.card.unlockedMany : FUTURE_COOKIE.card.unlocked,
-    560,
-    146
+    568,
+    170
   );
 
   ctx.save();
   ctx.shadowColor = superpower.color;
   ctx.shadowBlur = 28;
   ctx.beginPath();
-  ctx.arc(168, 286, 82, 0, Math.PI * 2);
+  ctx.arc(188, 304, 76, 0, Math.PI * 2);
   ctx.fillStyle = "#071018";
   ctx.fill();
   ctx.lineWidth = 8;
@@ -329,10 +429,10 @@ export async function drawSocialCard(options: {
   ctx.strokeStyle = "#e6007e";
   ctx.lineWidth = 6;
   ctx.beginPath();
-  ctx.arc(168, 286, 82, Math.PI * 0.7, Math.PI * 1.35);
+  ctx.arc(188, 304, 76, Math.PI * 0.7, Math.PI * 1.35);
   ctx.stroke();
   ctx.restore();
-  ctx.drawImage(icon, 120, 238, 96, 96);
+  ctx.drawImage(icon, 144, 260, 88, 88);
 
   const powerLabel = many
     ? superpowers.map((item) => item.name).join(" · ")
@@ -340,26 +440,26 @@ export async function drawSocialCard(options: {
   const powerFit = fitWrapped(
     ctx,
     powerLabel,
-    700,
+    640,
     many ? 3 : 1,
-    many ? 40 : 78,
-    26,
+    many ? 36 : 70,
+    24,
     "italic 800",
     sans
   );
   ctx.fillStyle = "#ffffff";
   ctx.font = `italic 800 ${powerFit.size}px ${sans}`;
   ctx.textAlign = "left";
-  const powerTop = many ? 268 : 292;
+  const powerTop = many ? 286 : 308;
   powerFit.lines.forEach((line, index) => {
-    ctx.fillText(line, 278, powerTop + index * (powerFit.size + 4));
+    ctx.fillText(line, 292, powerTop + index * (powerFit.size + 4));
   });
   const underlineY = powerTop + powerFit.lines.length * (powerFit.size + 4) + 8;
-  drawBrush(ctx, 278, underlineY, many ? 420 : 460, superpower.color);
+  drawBrush(ctx, 292, underlineY, many ? 400 : 430, superpower.color);
 
   const name = formatDisplayName(personName);
   const nameFit = fitWrapped(ctx, name, 560, 2, 58, 30, "italic 800", sans);
-  const nameTop = Math.max(372, underlineY + 28);
+  const nameTop = Math.max(392, underlineY + 28);
   const nameHeight = 36 + nameFit.lines.length * (nameFit.size + 2);
   ctx.save();
   ctx.translate(548, nameTop + nameHeight / 2);
@@ -383,16 +483,16 @@ export async function drawSocialCard(options: {
     ctx.fillText(line, 0, lineY);
   });
   ctx.restore();
-  drawCrown(ctx, 820, nameTop - 4);
+  drawCrown(ctx, 800, nameTop - 4);
 
   const purposeY = nameTop + nameHeight + 42;
   ctx.strokeStyle = "#e6007e";
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(168, purposeY - 8);
-  ctx.lineTo(248, purposeY - 8);
-  ctx.moveTo(832, purposeY - 8);
-  ctx.lineTo(912, purposeY - 8);
+  ctx.moveTo(188, purposeY - 8);
+  ctx.lineTo(268, purposeY - 8);
+  ctx.moveTo(812, purposeY - 8);
+  ctx.lineTo(892, purposeY - 8);
   ctx.stroke();
   ctx.fillStyle = "#ffffff";
   ctx.font = `700 22px ${sans}`;
@@ -407,7 +507,7 @@ export async function drawSocialCard(options: {
   const purposeFit = fitWrapped(
     ctx,
     purposeText,
-    680,
+    580,
     many ? 4 : 2,
     many ? 28 : 40,
     20,
@@ -417,11 +517,11 @@ export async function drawSocialCard(options: {
   const paperTop = purposeY + 18;
   const lineGap = purposeFit.size + 8;
   const paperHeight = 86 + purposeFit.lines.length * lineGap;
-  drawTornPaper(ctx, 210, paperTop, 700, paperHeight);
+  drawTornPaper(ctx, 228, paperTop, 660, paperHeight);
   ctx.fillStyle = "#111111";
   ctx.font = `800 ${purposeFit.size}px ${sans}`;
   purposeFit.lines.forEach((line, index) => {
-    ctx.fillText(line, 560, paperTop + 34 + purposeFit.size + index * lineGap);
+    ctx.fillText(line, 558, paperTop + 34 + purposeFit.size + index * lineGap);
   });
   drawBrush(
     ctx,
@@ -432,7 +532,7 @@ export async function drawSocialCard(options: {
   );
 
   if (!many) {
-    const claimY = Math.min(paperTop + paperHeight + 52, 812);
+    const claimY = Math.min(paperTop + paperHeight + 48, 792);
     ctx.fillStyle = "#ffffff";
     ctx.font = `600 36px ${hand}, cursive`;
     ctx.textAlign = "center";
@@ -449,31 +549,34 @@ export async function drawSocialCard(options: {
     ctx.stroke();
   }
 
-  drawBrokenCookie(ctx, cookie, 18, 788, 214, 168);
+  drawBrokenCookie(ctx, cookie, 62, 768, 196, 154);
+  drawCrumbs(ctx);
 
-  const pillY = 868;
+  const pillY = 852;
   ctx.strokeStyle = "#e6007e";
   ctx.lineWidth = 3;
-  roundRect(ctx, 268, pillY, 700, 58, 29);
+  roundRect(ctx, 292, pillY, 656, 54, 27);
   ctx.stroke();
   ctx.fillStyle = "#ffffff";
-  ctx.font = `700 22px ${sans}`;
+  ctx.font = `700 21px ${sans}`;
   ctx.textAlign = "center";
-  ctx.fillText(FUTURE_COOKIE.card.together, 618, pillY + 37);
+  ctx.fillText(FUTURE_COOKIE.card.together, 620, pillY + 35);
 
   ctx.textAlign = "left";
   ctx.fillStyle = "#e6007e";
-  ctx.font = `800 20px ${sans}`;
-  ctx.fillText(FUTURE_COOKIE.hashtags.join("  "), 56, 1032);
+  ctx.font = `800 18px ${sans}`;
+  ctx.fillText(FUTURE_COOKIE.hashtags.join("  "), 78, 1004);
   ctx.fillStyle = "rgb(255 255 255 / 0.45)";
-  ctx.fillRect(430, 1008, 2, 32);
+  ctx.fillRect(430, 982, 2, 30);
   ctx.fillStyle = "#ffffff";
-  ctx.font = `700 20px ${sans}`;
-  ctx.fillText(FUTURE_COOKIE.siteLabel, 456, 1032);
+  ctx.font = `700 18px ${sans}`;
+  ctx.fillText(FUTURE_COOKIE.siteLabel, 452, 1004);
 
-  const logoWidth = 176;
+  const logoWidth = 156;
   const logoHeight = (logo.height / logo.width) * logoWidth;
-  ctx.drawImage(logo, SIZE - 42 - logoWidth, 1022 - logoHeight, logoWidth, logoHeight);
+  ctx.drawImage(logo, SIZE - 72 - logoWidth, 996 - logoHeight, logoWidth, logoHeight);
+
+  drawFrame(ctx);
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((result) => {
