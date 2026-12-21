@@ -1,27 +1,40 @@
 import { NextResponse } from "next/server";
 
 import {
-  isFutureCookieJotformConfigured,
-  normalizePowerIds,
-  submitFutureCookieEntry,
-} from "@/lib/future-cookie-jotform";
+  isFutureCookieMailConfigured,
+  sendFutureCookieMail,
+} from "@/lib/future-cookie-mail";
+import { isFutureCookiePreviewToken } from "@/lib/future-cookie-preview";
 import {
+  FUTURE_COOKIE_UNLOCK_MS,
+  isFutureCookiePreviewAllowed,
   isFutureCookieUnlocked,
   validatePersonName,
 } from "@/lib/future-cookie";
+import { normalizePowerIds } from "@/lib/future-cookie-powers";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  let payload: { name?: unknown; powerIds?: unknown; preview?: unknown };
+  let payload: {
+    name?: unknown;
+    powerIds?: unknown;
+    preview?: unknown;
+    previewToken?: unknown;
+  };
   try {
     payload = (await request.json()) as typeof payload;
   } catch {
     return NextResponse.json({ error: "Richiesta non valida." }, { status: 400 });
   }
 
-  const preview = payload.preview === true;
-  if (!isFutureCookieUnlocked(Date.now(), preview)) {
+  const previewRequested = payload.preview === true;
+  const previewAllowed =
+    previewRequested &&
+    (isFutureCookiePreviewAllowed() ||
+      isFutureCookiePreviewToken(payload.previewToken));
+
+  if (!isFutureCookieUnlocked(Date.now(), previewAllowed)) {
     return NextResponse.json(
       { error: "Il biscotto si sblocca il 1 gennaio 2027." },
       { status: 403 }
@@ -45,16 +58,17 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!isFutureCookieJotformConfigured()) {
+  if (!isFutureCookieMailConfigured()) {
     return NextResponse.json(
-      { error: "Registrazione JotForm non configurata.", recorded: false },
+      { error: "Invio email non configurato.", recorded: false },
       { status: 503 }
     );
   }
 
-  const result = await submitFutureCookieEntry({
+  const result = await sendFutureCookieMail({
     name: checked.value,
     powerIds,
+    preview: previewAllowed && Date.now() < FUTURE_COOKIE_UNLOCK_MS,
   });
   if (!result.ok) {
     return NextResponse.json(

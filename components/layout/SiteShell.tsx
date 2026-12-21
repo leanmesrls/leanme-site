@@ -10,7 +10,8 @@ function isKioskPath(pathname: string | null): boolean {
     pathname === "/segreteria" ||
     pathname.startsWith("/segreteria/") ||
     pathname === "/rebuild-100" ||
-    pathname === "/future-cookie"
+    pathname === "/future-cookie" ||
+    pathname.startsWith("/future-cookie/")
   );
 }
 
