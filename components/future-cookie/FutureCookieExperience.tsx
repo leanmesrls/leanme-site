@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { FortuneCookie } from "@/components/future-cookie/FortuneCookie";
 import { LockedCookieHero } from "@/components/future-cookie/LockedCookieHero";
+import { OpenCookieHero } from "@/components/future-cookie/OpenCookieHero";
 import { SuperpowerIcon } from "@/components/future-cookie/SuperpowerIcon";
 import { drawSocialCard } from "@/components/future-cookie/drawSocialCard";
 import { InPocheParoleBox } from "@/components/seo/InPocheParoleBox";
@@ -19,7 +19,7 @@ import {
   type Superpower,
 } from "@/lib/future-cookie";
 
-type Phase = "locked" | "open" | "choose" | "commit" | "unlock" | "share";
+type Phase = "locked" | "open" | "choose" | "unlock" | "share";
 
 interface FutureCookieExperienceProps {
   serverNowMs: number;
@@ -70,7 +70,7 @@ export function FutureCookieExperience({
   );
   const [broken, setBroken] = useState(false);
   const [showFortune, setShowFortune] = useState(false);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [nameInput, setNameInput] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
   const [personName, setPersonName] = useState("");
@@ -82,9 +82,11 @@ export function FutureCookieExperience({
   const clockOffsetRef = useRef(serverNowMs - Date.now());
 
   const selected = useMemo(
-    () => FUTURE_COOKIE.superpowers.find((item) => item.id === selectedId) ?? null,
-    [selectedId]
+    () =>
+      FUTURE_COOKIE.superpowers.filter((item) => selectedIds.includes(item.id)),
+    [selectedIds]
   );
+  const leadPower = selected[0] ?? null;
 
   useEffect(() => {
     clockOffsetRef.current = serverNowMs - Date.now();
@@ -128,12 +130,16 @@ export function FutureCookieExperience({
     window.setTimeout(() => setShowFortune(true), 720);
   }
 
-  async function generateCard(superpower: Superpower, name: string) {
+  async function generateCard(superpowers: Superpower[], name: string) {
     const canvas = canvasRef.current;
     if (!canvas) {
       throw new Error("Canvas mancante");
     }
-    const blob = await drawSocialCard({ canvas, superpower, personName: name });
+    const blob = await drawSocialCard({
+      canvas,
+      superpowers,
+      personName: name,
+    });
     if (cardUrl) URL.revokeObjectURL(cardUrl);
     const url = URL.createObjectURL(blob);
     setCardBlob(blob);
@@ -146,12 +152,27 @@ export function FutureCookieExperience({
       setNameError(result.error ?? "Controlla il nome.");
       return;
     }
-    if (!selected) return;
+    if (selected.length === 0) {
+      setNameError("Scegli almeno un superpotere.");
+      return;
+    }
     setNameError(null);
     setPersonName(result.value);
     setPhase("unlock");
     setBusy(true);
     try {
+      const response = await fetch("/api/future-cookie", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: result.value,
+          powerIds: selected.map((item) => item.id),
+          preview: previewActive,
+        }),
+      });
+      if (!response.ok) {
+        setToast("Partecipazione non registrata. La card resta tua.");
+      }
       await generateCard(selected, result.value);
       const wait = prefersReducedMotion() ? 200 : 1600;
       window.setTimeout(() => {
@@ -161,12 +182,21 @@ export function FutureCookieExperience({
     } catch {
       setBusy(false);
       setToast("Non è stato possibile generare la card. Riprova.");
-      setPhase("commit");
+      setPhase("choose");
     }
   }
 
+  function togglePower(id: string) {
+    setSelectedIds((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id]
+    );
+    setNameError(null);
+  }
+
   function downloadCard() {
-    if (!cardBlob || !selected) return;
+    if (!cardBlob || selected.length === 0) return;
     const url = URL.createObjectURL(cardBlob);
     const link = document.createElement("a");
     link.href = url;
@@ -179,7 +209,7 @@ export function FutureCookieExperience({
   }
 
   async function copyPost() {
-    if (!selected) return;
+    if (selected.length === 0) return;
     const text = buildShareCopy(selected, landingUrl());
     try {
       await navigator.clipboard.writeText(text);
@@ -190,7 +220,7 @@ export function FutureCookieExperience({
   }
 
   async function shareCommitment() {
-    if (!selected || !cardBlob) return;
+    if (selected.length === 0 || !cardBlob) return;
     const text = buildShareCopy(selected, landingUrl());
     const file = new File(
       [cardBlob],
@@ -224,7 +254,7 @@ export function FutureCookieExperience({
   }
 
   function chooseAnother() {
-    setSelectedId(null);
+    setSelectedIds([]);
     setPhase("choose");
     setToast(null);
     setBroken(true);
@@ -336,7 +366,10 @@ export function FutureCookieExperience({
                 onClick={openCookie}
                 aria-label={FUTURE_COOKIE.open.cta}
               >
-                <FortuneCookie broken={broken} labelledBy={cookieTitleId} />
+                <span id={cookieTitleId} className="sr-only">
+                  Biscotto della fortuna
+                </span>
+                <OpenCookieHero broken={broken} />
               </button>
             </div>
             {!showFortune ? (
@@ -348,6 +381,7 @@ export function FutureCookieExperience({
             ) : (
               <>
                 <div className="fc-paper">
+                  <p className="fc-paper-kicker">{FUTURE_COOKIE.open.fortuneKicker}</p>
                   {FUTURE_COOKIE.open.fortune.map((line) => (
                     <p key={line}>{line}</p>
                   ))}
@@ -367,7 +401,7 @@ export function FutureCookieExperience({
         ) : null}
 
         {phase === "choose" ? (
-          <section aria-labelledby="fc-choose-title">
+          <section className="fc-choose" aria-labelledby="fc-choose-title">
             <div className="fc-center">
               <h1 id="fc-choose-title" className="fc-title" style={{ fontSize: "clamp(1.6rem, 5vw, 2.8rem)" }}>
                 {FUTURE_COOKIE.choose.title}
@@ -376,66 +410,8 @@ export function FutureCookieExperience({
                 {FUTURE_COOKIE.choose.subtitle}
               </p>
             </div>
-            <div className="fc-sticky-cta">
-              <button
-                type="button"
-                className="fc-btn fc-btn-primary"
-                disabled={!selected}
-                onClick={() => setPhase("commit")}
-              >
-                {FUTURE_COOKIE.choose.cta}
-              </button>
-            </div>
-            <div className="fc-grid" role="radiogroup" aria-label={FUTURE_COOKIE.choose.title}>
-              {FUTURE_COOKIE.superpowers.map((power) => (
-                <button
-                  key={power.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={selectedId === power.id}
-                  className="fc-power"
-                  style={{ ["--power" as string]: power.color }}
-                  onClick={() => setSelectedId(power.id)}
-                >
-                  <span className="fc-power-icon">
-                    <SuperpowerIcon id={power.id} className="h-6 w-6" />
-                  </span>
-                  <span className="fc-power-name">{power.name}</span>
-                  <span className="fc-power-commit">{power.commitment}</span>
-                  <span className="fc-power-claim">{power.claim}</span>
-                </button>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {phase === "commit" && selected ? (
-          <section className="fc-center" aria-labelledby="fc-commit-title">
-            <div
-              className="fc-selected"
-              style={{ ["--power" as string]: selected.color }}
-            >
-              <span className="fc-power-icon" style={{ color: selected.color }}>
-                <SuperpowerIcon id={selected.id} className="h-6 w-6" />
-              </span>
-              <div style={{ textAlign: "left" }}>
-                <p className="fc-power-name" style={{ color: selected.color }}>
-                  {selected.name}
-                </p>
-                <p className="fc-power-commit">{selected.commitment}</p>
-              </div>
-            </div>
-            <h1 id="fc-commit-title" className="fc-title" style={{ fontSize: "clamp(1.7rem, 5vw, 3rem)", marginTop: "1.4rem" }}>
-              {FUTURE_COOKIE.commit.title}
-            </h1>
-            {FUTURE_COOKIE.commit.lines.map((line) => (
-              <p key={line} className="fc-lead">
-                {line}
-              </p>
-            ))}
-            <p className="fc-lead">{FUTURE_COOKIE.commit.invite}</p>
             <label className="fc-field">
-              <span>{FUTURE_COOKIE.commit.nameLabel}</span>
+              <span>{FUTURE_COOKIE.choose.nameLabel}</span>
               <input
                 type="text"
                 name="future-cookie-name"
@@ -450,26 +426,45 @@ export function FutureCookieExperience({
                 }}
               />
             </label>
-            <p className="fc-lead fc-muted">{FUTURE_COOKIE.commit.nameHint}</p>
+            <p className="fc-lead fc-muted">{FUTURE_COOKIE.choose.nameHint}</p>
             {nameError ? (
               <p id={nameErrorId} className="fc-error" role="alert">
                 {nameError}
               </p>
             ) : null}
-            <div className="fc-actions">
+            <div className="fc-grid" role="group" aria-label={FUTURE_COOKIE.choose.title}>
+              {FUTURE_COOKIE.superpowers.map((power) => (
+                <button
+                  key={power.id}
+                  type="button"
+                  aria-pressed={selectedIds.includes(power.id)}
+                  className="fc-power"
+                  style={{ ["--power" as string]: power.color }}
+                  onClick={() => togglePower(power.id)}
+                >
+                  <span className="fc-power-icon">
+                    <SuperpowerIcon id={power.id} className="h-6 w-6" />
+                  </span>
+                  <span className="fc-power-name">{power.name}</span>
+                  <span className="fc-power-commit">{power.commitment}</span>
+                  <span className="fc-power-claim">{power.claim}</span>
+                </button>
+              ))}
+            </div>
+            <div className="fc-sticky-cta">
               <button
                 type="button"
                 className="fc-btn fc-btn-primary"
+                disabled={selected.length === 0 || busy}
                 onClick={unlockPower}
-                disabled={busy}
               >
-                {FUTURE_COOKIE.commit.cta}
+                {FUTURE_COOKIE.choose.cta}
               </button>
             </div>
           </section>
         ) : null}
 
-        {phase === "unlock" && selected ? (
+        {phase === "unlock" && leadPower ? (
           <section className="fc-unlock-overlay" aria-live="polite">
             <div className="fc-unlock">
             <div className="fc-unlock-burst" aria-hidden="true">
@@ -480,7 +475,7 @@ export function FutureCookieExperience({
                   style={{
                     ["--dx" as string]: `${Math.cos(index) * 120}px`,
                     ["--dy" as string]: `${Math.sin(index * 1.7) * 90}px`,
-                    background: index % 2 ? selected.color : "#f3d48a",
+                    background: index % 2 ? leadPower.color : "#f3d48a",
                     animationDelay: `${index * 30}ms`,
                   }}
                 />
@@ -490,28 +485,34 @@ export function FutureCookieExperience({
             <p className="fc-title" style={{ fontSize: "clamp(1.5rem, 5vw, 2.4rem)" }}>
               {formatDisplayName(personName)}
             </p>
-            <p className="fc-edition" style={{ color: selected.color }}>
-              {selected.name}
+            <p className="fc-edition" style={{ color: leadPower.color }}>
+              {selected.map((item) => item.name).join(" · ")}
             </p>
             <p className="fc-lead">{FUTURE_COOKIE.commit.unlocked}</p>
             </div>
           </section>
         ) : null}
 
-        {phase === "share" && selected ? (
+        {phase === "share" && leadPower ? (
           <section className="fc-center" aria-labelledby="fc-share-title">
             <h1 id="fc-share-title" className="fc-title" style={{ fontSize: "clamp(1.6rem, 5vw, 2.8rem)" }}>
-              {FUTURE_COOKIE.share.title}
+              {selected.length > 1
+                ? "I TUOI SUPERPOTERI SONO SBLOCCATI."
+                : FUTURE_COOKIE.share.title}
             </h1>
-            <p className="fc-edition">{FUTURE_COOKIE.share.subtitle}</p>
-            <p className="fc-lead">{FUTURE_COOKIE.share.body}</p>
+            <p className="fc-edition">
+              {selected.length > 1
+                ? "ORA TRASFORMALI IN IMPEGNI."
+                : FUTURE_COOKIE.share.subtitle}
+            </p>
+            <p className="fc-share-callout">{FUTURE_COOKIE.share.body}</p>
             <p className="fc-lead fc-muted">{FUTURE_COOKIE.share.hashtagHint}</p>
             {cardUrl ? (
               // Preview blob locale: niente ottimizzazione Next.
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={cardUrl}
-                alt={`Card personalizzata di ${formatDisplayName(personName)}: superpotere ${selected.name}`}
+                alt={`Card personalizzata di ${formatDisplayName(personName)}: ${selected.map((item) => item.name).join(", ")}`}
                 className="fc-card-preview"
               />
             ) : null}

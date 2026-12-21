@@ -66,12 +66,15 @@ export interface FutureCookieCopy {
     lead: string;
     follow: string;
     cta: string;
+    fortuneKicker: string;
     fortune: string[];
     next: string;
   };
   choose: {
     title: string;
     subtitle: string;
+    nameLabel: string;
+    nameHint: string;
     cta: string;
   };
   commit: {
@@ -109,7 +112,9 @@ export interface FutureCookieCopy {
   card: {
     kicker: string;
     unlocked: string;
+    unlockedMany: string;
     purposeLabel: string;
+    purposeLabelMany: string;
     together: string;
   };
   name: {
@@ -192,17 +197,24 @@ export function formatDisplayName(name: string): string {
 }
 
 export function buildShareCopy(
-  superpower: Superpower,
+  superpowers: Superpower[],
   landingUrl: string
 ): string {
+  const many = superpowers.length > 1;
   return [
-    "🔓 SUPERPOTERE 2027 SBLOCCATO DA LEANME!",
+    many
+      ? "🔓 SUPERPOTERI 2027 SBLOCCATI DA LEANME!"
+      : "🔓 SUPERPOTERE 2027 SBLOCCATO DA LEANME!",
     "",
-    `⚡ Il mio superpotere: ${superpower.name}.`,
+    many
+      ? `⚡ I miei superpoteri: ${superpowers.map((item) => item.name).join(", ")}.`
+      : `⚡ Il mio superpotere: ${superpowers[0]?.name ?? ""}.`,
     "",
-    "Il mio buon proposito per il 2027?",
+    many
+      ? "I miei buoni propositi per il 2027?"
+      : "Il mio buon proposito per il 2027?",
     "",
-    superpower.commitment,
+    ...superpowers.map((item) => item.commitment),
     "",
     "Un impegno preso insieme a LeanMe.",
     "",
@@ -214,7 +226,10 @@ export function buildShareCopy(
   ].join("\n");
 }
 
-export function cardFileName(superpower: Superpower, displayName: string): string {
+export function cardFileName(
+  superpowers: Superpower[],
+  displayName: string
+): string {
   const slug = displayName
     .toLocaleLowerCase("it-IT")
     .normalize("NFD")
@@ -222,5 +237,9 @@ export function cardFileName(superpower: Superpower, displayName: string): strin
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 32);
-  return `the-future-cookie-2027-${superpower.id}${slug ? `-${slug}` : ""}.png`;
+  const powerSlug =
+    superpowers.length === 1
+      ? superpowers[0].id
+      : `multi-${superpowers.length}`;
+  return `the-future-cookie-2027-${powerSlug}${slug ? `-${slug}` : ""}.png`;
 }
