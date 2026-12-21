@@ -290,6 +290,40 @@ function drawCrumbs(ctx: CanvasRenderingContext2D) {
   ctx.restore();
 }
 
+function drawBackdrop(ctx: CanvasRenderingContext2D, sans: string) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(52, 52, SIZE - 104, SIZE - 104);
+  ctx.clip();
+
+  ctx.strokeStyle = "rgb(243 212 138 / 0.16)";
+  ctx.lineWidth = 18;
+  ctx.beginPath();
+  ctx.arc(860, 250, 210, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = "rgb(230 0 126 / 0.18)";
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.arc(180, 760, 168, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.translate(560, 640);
+  ctx.rotate(-0.16);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `800 320px ${sans}`;
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgb(243 212 138 / 0.28)";
+  ctx.strokeText("2027", 0, 0);
+  ctx.fillStyle = "rgb(243 212 138 / 0.08)";
+  ctx.fillText("2027", 0, 0);
+
+  ctx.font = `800 42px ${sans}`;
+  ctx.fillStyle = "rgb(230 0 126 / 0.22)";
+  ctx.fillText("THE FUTURE COOKIE", 0, -210);
+  ctx.restore();
+}
+
 function drawBrokenCookie(
   ctx: CanvasRenderingContext2D,
   cookie: HTMLImageElement,
@@ -391,6 +425,8 @@ export async function drawSocialCard(options: {
   vignette.addColorStop(1, "rgb(0 0 0 / 0.38)");
   ctx.fillStyle = vignette;
   ctx.fillRect(0, 0, SIZE, SIZE);
+
+  drawBackdrop(ctx, sans);
 
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
