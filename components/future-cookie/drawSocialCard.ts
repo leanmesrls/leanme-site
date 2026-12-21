@@ -84,189 +84,6 @@ function fitWrapped(
   return { size: minSize, lines: wrapLines(ctx, text, maxWidth).slice(0, maxLines) };
 }
 
-function drawPattern(
-  ctx: CanvasRenderingContext2D,
-  pattern: Superpower["pattern"],
-  color: string
-) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.globalAlpha = 0.16;
-  ctx.lineWidth = 2;
-
-  switch (pattern) {
-    case "circuit":
-      for (let x = 80; x < SIZE; x += 90) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, SIZE);
-        ctx.stroke();
-      }
-      for (let y = 120; y < SIZE; y += 110) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(SIZE, y);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(220, y, 5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      break;
-    case "orbit":
-      for (let i = 0; i < 5; i += 1) {
-        ctx.beginPath();
-        ctx.arc(860, 220, 50 + i * 38, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      break;
-    case "nodes":
-      [
-        [140, 180],
-        [260, 260],
-        [180, 340],
-        [900, 760],
-        [980, 860],
-      ].forEach(([x, y], index, list) => {
-        ctx.beginPath();
-        ctx.arc(x, y, 7, 0, Math.PI * 2);
-        ctx.fill();
-        const next = list[index + 1];
-        if (next) {
-          ctx.beginPath();
-          ctx.moveTo(x, y);
-          ctx.lineTo(next[0], next[1]);
-          ctx.stroke();
-        }
-      });
-      break;
-    case "constellation":
-      for (let i = 0; i < 28; i += 1) {
-        const x = 70 + ((i * 97) % 940);
-        const y = 80 + ((i * 151) % 900);
-        ctx.beginPath();
-        ctx.arc(x, y, i % 4 === 0 ? 3.2 : 1.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      break;
-    case "hex":
-      for (let row = 0; row < 8; row += 1) {
-        for (let col = 0; col < 7; col += 1) {
-          const x = 80 + col * 150 + (row % 2) * 70;
-          const y = 90 + row * 130;
-          ctx.beginPath();
-          for (let i = 0; i < 6; i += 1) {
-            const angle = (Math.PI / 3) * i;
-            const px = x + Math.cos(angle) * 28;
-            const py = y + Math.sin(angle) * 28;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          ctx.stroke();
-        }
-      }
-      break;
-    case "stroke":
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      ctx.moveTo(40, 240);
-      ctx.bezierCurveTo(220, 80, 420, 360, 700, 180);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(200, 900);
-      ctx.bezierCurveTo(420, 760, 680, 980, 1040, 820);
-      ctx.stroke();
-      break;
-    case "rings":
-      for (let i = 1; i <= 6; i += 1) {
-        ctx.beginPath();
-        ctx.arc(540, 430, i * 48, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      break;
-    case "chevron":
-      for (let i = 0; i < 7; i += 1) {
-        ctx.beginPath();
-        ctx.moveTo(80, 160 + i * 120);
-        ctx.lineTo(160, 210 + i * 120);
-        ctx.lineTo(80, 260 + i * 120);
-        ctx.stroke();
-      }
-      break;
-    case "wave":
-      for (let i = 0; i < 6; i += 1) {
-        ctx.beginPath();
-        for (let x = 0; x <= SIZE; x += 12) {
-          const y = 140 + i * 150 + Math.sin(x / 46) * 18;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-      break;
-    case "shift":
-      for (let i = 0; i < 9; i += 1) {
-        ctx.beginPath();
-        ctx.moveTo(40 + i * 30, 80);
-        ctx.lineTo(200 + i * 30, 1000);
-        ctx.stroke();
-      }
-      break;
-    case "grid":
-      ctx.globalAlpha = 0.1;
-      for (let i = 0; i <= 12; i += 1) {
-        ctx.beginPath();
-        ctx.moveTo(i * 90, 0);
-        ctx.lineTo(i * 90, SIZE);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(0, i * 90);
-        ctx.lineTo(SIZE, i * 90);
-        ctx.stroke();
-      }
-      break;
-    case "asks":
-      ctx.font = "700 120px sans-serif";
-      ctx.globalAlpha = 0.08;
-      ctx.fillText("?", 80, 260);
-      ctx.fillText("?", 860, 820);
-      ctx.fillText("?", 780, 240);
-      break;
-    case "people":
-      for (let i = 0; i < 5; i += 1) {
-        ctx.beginPath();
-        ctx.arc(180 + i * 180, 900, 54, Math.PI, 0);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(180 + i * 180, 830, 22, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      break;
-    case "sparks":
-      for (let i = 0; i < 18; i += 1) {
-        const x = 90 + ((i * 73) % 900);
-        const y = 90 + ((i * 119) % 860);
-        ctx.beginPath();
-        ctx.moveTo(x, y - 10);
-        ctx.lineTo(x, y + 10);
-        ctx.moveTo(x - 10, y);
-        ctx.lineTo(x + 10, y);
-        ctx.stroke();
-      }
-      break;
-    case "breath":
-      for (let i = 0; i < 4; i += 1) {
-        ctx.beginPath();
-        ctx.ellipse(540, 540, 180 + i * 70, 90 + i * 40, 0.4, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      break;
-    default:
-      break;
-  }
-  ctx.restore();
-}
 
 function drawLock(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.save();
@@ -440,7 +257,17 @@ export async function drawSocialCard(options: {
   ctx.fillStyle = brandGlow;
   ctx.fillRect(0, 0, SIZE, SIZE);
 
-  drawPattern(ctx, superpower.pattern, superpower.color);
+  const veil = ctx.createRadialGradient(540, 420, 80, 540, 540, 620);
+  veil.addColorStop(0, "rgb(255 255 255 / 0.03)");
+  veil.addColorStop(1, "transparent");
+  ctx.fillStyle = veil;
+  ctx.fillRect(0, 0, SIZE, SIZE);
+
+  const goldGlow = ctx.createRadialGradient(180, 860, 10, 180, 860, 260);
+  goldGlow.addColorStop(0, "rgb(224 184 74 / 0.16)");
+  goldGlow.addColorStop(1, "transparent");
+  ctx.fillStyle = goldGlow;
+  ctx.fillRect(0, 0, SIZE, SIZE);
 
   ctx.save();
   ctx.strokeStyle = "#e6007e";
@@ -604,22 +431,23 @@ export async function drawSocialCard(options: {
     superpower.color
   );
 
-  const claim = many ? "Più impegni, un solo anno da progettare." : superpower.claim;
-  const claimY = Math.min(paperTop + paperHeight + 52, 812);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = `600 36px ${hand}, cursive`;
-  ctx.textAlign = "center";
-  ctx.fillText(claim, 560, claimY);
-  ctx.strokeStyle = "#e0b84a";
-  ctx.lineWidth = 3;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(700, claimY + 16);
-  ctx.quadraticCurveTo(760, claimY + 28, 812, claimY + 10);
-  ctx.lineTo(798, claimY + 8);
-  ctx.moveTo(812, claimY + 10);
-  ctx.lineTo(800, claimY + 22);
-  ctx.stroke();
+  if (!many) {
+    const claimY = Math.min(paperTop + paperHeight + 52, 812);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `600 36px ${hand}, cursive`;
+    ctx.textAlign = "center";
+    ctx.fillText(superpower.claim, 560, claimY);
+    ctx.strokeStyle = "#e0b84a";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(700, claimY + 16);
+    ctx.quadraticCurveTo(760, claimY + 28, 812, claimY + 10);
+    ctx.lineTo(798, claimY + 8);
+    ctx.moveTo(812, claimY + 10);
+    ctx.lineTo(800, claimY + 22);
+    ctx.stroke();
+  }
 
   drawBrokenCookie(ctx, cookie, 18, 788, 214, 168);
 

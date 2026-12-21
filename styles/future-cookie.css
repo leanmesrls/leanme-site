@@ -724,9 +724,56 @@
   display: block;
   width: min(28rem, 100%);
   height: auto;
-  margin: 1.3rem auto 0;
+  margin: 0 auto;
   border-radius: 1rem;
   box-shadow: 0 24px 50px rgb(0 0 0 / 0.45);
+}
+
+.fc-share-layout {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 1.8rem;
+}
+
+.fc-share-card,
+.fc-share-post {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fc-share-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
+  width: min(22rem, 100%);
+  margin-top: 1rem;
+}
+
+.fc-share-post-text {
+  width: 100%;
+  margin: 0 0 1rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(12 12 12 / 0.88);
+  padding: 1rem 1.05rem;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+@media (min-width: 900px) {
+  .fc-share-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .fc-share-post {
+    order: -1;
+  }
 }
 
 .fc-toast {
