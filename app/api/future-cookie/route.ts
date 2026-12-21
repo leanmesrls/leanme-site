@@ -75,7 +75,11 @@ export async function POST(request: Request) {
   });
   if (!result.ok) {
     return NextResponse.json(
-      { error: result.error, recorded: false },
+      {
+        error: result.error,
+        recorded: false,
+        ...(result.brevoStatus ? { brevoStatus: result.brevoStatus } : {}),
+      },
       { status: result.status }
     );
   }

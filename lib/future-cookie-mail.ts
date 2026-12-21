@@ -37,7 +37,10 @@ export function isFutureCookieMailConfigured(): boolean {
 
 export async function sendFutureCookieMail(
   entry: FutureCookieMailEntry
-): Promise<{ ok: true } | { ok: false; status: number; error: string }> {
+): Promise<
+  | { ok: true }
+  | { ok: false; status: number; error: string; brevoStatus?: number }
+> {
   const apiKey =
     process.env.BREVO_API_KEY?.trim() ||
     process.env.SENDINBLUE_API_KEY?.trim() ||
@@ -114,10 +117,13 @@ export async function sendFutureCookieMail(
   });
 
   if (!response.ok) {
+    const detail = (await response.text().catch(() => "")).replaceAll(/\s+/g, " ").trim().slice(0, 180);
+    console.error("[future-cookie] Brevo error:", response.status, detail);
     return {
       ok: false,
       status: 502,
       error: "La mail di partecipazione non è partita.",
+      brevoStatus: response.status,
     };
   }
 
