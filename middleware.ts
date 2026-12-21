@@ -23,9 +23,19 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  if (pathname === "/future-cookie/anteprima") {
+    response.cookies.set("fc_anteprima", "1", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 14,
+    });
+  }
+  return response;
 }
 
 export const config = {
-  matcher: ["/lean-human", "/lean-human/:path*"],
+  matcher: ["/lean-human", "/lean-human/:path*", "/future-cookie/anteprima"],
 };
