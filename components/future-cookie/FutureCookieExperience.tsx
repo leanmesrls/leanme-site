@@ -25,6 +25,7 @@ interface FutureCookieExperienceProps {
   serverNowMs: number;
   initiallyUnlocked: boolean;
   previewActive: boolean;
+  previewToken?: string;
   summary: string[];
 }
 
@@ -60,6 +61,7 @@ export function FutureCookieExperience({
   serverNowMs,
   initiallyUnlocked,
   previewActive,
+  previewToken,
   summary,
 }: FutureCookieExperienceProps) {
   const cookieTitleId = useId();
@@ -168,10 +170,11 @@ export function FutureCookieExperience({
           name: result.value,
           powerIds: selected.map((item) => item.id),
           preview: previewActive,
+          previewToken,
         }),
       });
       if (!response.ok) {
-        setToast("Partecipazione non registrata. La card resta tua.");
+        setToast("La mail di partecipazione non è partita. La card resta tua.");
       }
       await generateCard(selected, result.value);
       const wait = prefersReducedMotion() ? 200 : 1600;
