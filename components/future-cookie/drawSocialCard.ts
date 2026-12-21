@@ -81,7 +81,34 @@ function fitWrapped(
     size -= 2;
   }
   ctx.font = `${weight} ${minSize}px ${family}`;
-  return { size: minSize, lines: wrapLines(ctx, text, maxWidth).slice(0, maxLines) };
+  return { size: minSize, lines: wrapLines(ctx, text, maxWidth) };
+}
+
+function fitCommitmentLines(
+  ctx: CanvasRenderingContext2D,
+  commitments: string[],
+  maxWidth: number,
+  maxHeight: number,
+  sans: string
+): { size: number; lines: string[]; gap: number } {
+  for (let size = 22; size >= 11; size -= 1) {
+    const gap = Math.max(3, Math.round(size * 0.28));
+    ctx.font = `700 ${size}px ${sans}`;
+    const lines = commitments.flatMap((commitment) => wrapLines(ctx, commitment, maxWidth));
+    const height = lines.length * size + Math.max(0, lines.length - 1) * gap;
+    if (
+      height <= maxHeight &&
+      lines.every((line) => ctx.measureText(line).width <= maxWidth)
+    ) {
+      return { size, lines, gap };
+    }
+  }
+  ctx.font = `700 11px ${sans}`;
+  return {
+    size: 11,
+    lines: commitments.flatMap((commitment) => wrapLines(ctx, commitment, maxWidth)),
+    gap: 2,
+  };
 }
 
 
@@ -273,7 +300,7 @@ function drawFrame(ctx: CanvasRenderingContext2D) {
   ctx.restore();
 }
 
-function drawCrumbs(ctx: CanvasRenderingContext2D) {
+function drawCrumbs(ctx: CanvasRenderingContext2D, shift = 0) {
   const crumbs = [
     [248, 812, 5],
     [268, 836, 3.5],
@@ -284,7 +311,7 @@ function drawCrumbs(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = "#d7a15a";
   for (const [x, y, r] of crumbs) {
     ctx.beginPath();
-    ctx.ellipse(x, y, r, r * 0.72, 0.4, 0, Math.PI * 2);
+    ctx.ellipse(x, y + shift, r, r * 0.72, 0.4, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
@@ -476,26 +503,33 @@ export async function drawSocialCard(options: {
   const powerFit = fitWrapped(
     ctx,
     powerLabel,
-    640,
-    many ? 3 : 1,
-    many ? 36 : 70,
-    24,
+    many ? 700 : 640,
+    many ? 6 : 1,
+    many ? 30 : 70,
+    many ? 15 : 24,
     "italic 800",
     sans
   );
   ctx.fillStyle = "#ffffff";
   ctx.font = `italic 800 ${powerFit.size}px ${sans}`;
   ctx.textAlign = "left";
-  const powerTop = many ? 286 : 308;
+  const powerTop = many ? 268 : 308;
+  const powerStep = powerFit.size + (many ? 2 : 4);
   powerFit.lines.forEach((line, index) => {
-    ctx.fillText(line, 292, powerTop + index * (powerFit.size + 4));
+    ctx.fillText(line, 292, powerTop + index * powerStep);
   });
-  const underlineY = powerTop + powerFit.lines.length * (powerFit.size + 4) + 8;
+  const underlineY = powerTop + powerFit.lines.length * powerStep + 6;
   drawBrush(ctx, 292, underlineY, many ? 400 : 430, superpower.color);
 
   const name = formatDisplayName(personName);
-  const nameFit = fitWrapped(ctx, name, 560, 2, 58, 30, "italic 800", sans);
-  const nameTop = Math.max(392, underlineY + 28);
+  const oneLineName = fitWrapped(ctx, name, 560, 1, 58, 34, "italic 800", sans);
+  ctx.font = `italic 800 ${oneLineName.size}px ${sans}`;
+  const nameFitsOneLine =
+    oneLineName.lines.join(" ") === name && ctx.measureText(name).width <= 560;
+  const nameFit = nameFitsOneLine
+    ? oneLineName
+    : fitWrapped(ctx, name, 560, 2, 48, 22, "italic 800", sans);
+  const nameTop = Math.max(many ? 360 : 392, underlineY + (many ? 26 : 28));
   const nameHeight = 36 + nameFit.lines.length * (nameFit.size + 2);
   ctx.save();
   ctx.translate(548, nameTop + nameHeight / 2);
@@ -521,7 +555,7 @@ export async function drawSocialCard(options: {
   ctx.restore();
   drawCrown(ctx, 800, nameTop - 4);
 
-  const purposeY = nameTop + nameHeight + 42;
+  const purposeY = nameTop + nameHeight + (many ? 28 : 42);
   ctx.strokeStyle = "#e6007e";
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -539,36 +573,56 @@ export async function drawSocialCard(options: {
     purposeY
   );
 
-  const purposeText = superpowers.map((item) => item.commitment).join(" ");
-  const purposeFit = fitWrapped(
-    ctx,
-    purposeText,
-    580,
-    many ? 4 : 2,
-    many ? 28 : 40,
-    20,
-    "800",
-    sans
-  );
-  const paperTop = purposeY + 18;
-  const lineGap = purposeFit.size + 8;
-  const paperHeight = 86 + purposeFit.lines.length * lineGap;
+  const paperTop = purposeY + (many ? 12 : 18);
+  const paperMaxBottom = many ? 888 : 812;
+  let purposeSize: number;
+  let purposeLines: string[];
+  let lineGap: number;
+  if (many) {
+    const fitted = fitCommitmentLines(
+      ctx,
+      superpowers.map((item) => item.commitment),
+      600,
+      Math.max(120, paperMaxBottom - paperTop - 50),
+      sans
+    );
+    purposeSize = fitted.size;
+    purposeLines = fitted.lines;
+    lineGap = fitted.gap;
+  } else {
+    const purposeFit = fitWrapped(
+      ctx,
+      superpower.commitment,
+      580,
+      2,
+      40,
+      20,
+      "800",
+      sans
+    );
+    purposeSize = purposeFit.size;
+    purposeLines = purposeFit.lines;
+    lineGap = 8;
+  }
+  const paperHeight = many
+    ? 28 + purposeLines.length * purposeSize + Math.max(0, purposeLines.length - 1) * lineGap + 18
+    : 86 + purposeLines.length * (purposeSize + lineGap);
   drawTornPaper(ctx, 228, paperTop, 660, paperHeight);
   ctx.fillStyle = "#111111";
-  ctx.font = `800 ${purposeFit.size}px ${sans}`;
-  purposeFit.lines.forEach((line, index) => {
-    ctx.fillText(line, 558, paperTop + 34 + purposeFit.size + index * lineGap);
+  ctx.font = `${many ? "700" : "800"} ${purposeSize}px ${sans}`;
+  purposeLines.forEach((line, index) => {
+    const lineY = many
+      ? paperTop + 22 + purposeSize + index * (purposeSize + lineGap)
+      : paperTop + 34 + purposeSize + index * (purposeSize + lineGap);
+    ctx.fillText(line, 558, lineY);
   });
-  drawBrush(
-    ctx,
-    410,
-    paperTop + paperHeight - 24,
-    240,
-    superpower.color
-  );
-
   if (!many) {
-    const claimY = Math.min(paperTop + paperHeight + 48, 792);
+    drawBrush(ctx, 410, paperTop + paperHeight - 24, 240, superpower.color);
+  }
+
+  const paperBottom = paperTop + paperHeight;
+  const claimY = paperBottom + 46;
+  if (!many) {
     ctx.fillStyle = "#ffffff";
     ctx.font = `600 36px ${hand}, cursive`;
     ctx.textAlign = "center";
@@ -585,10 +639,24 @@ export async function drawSocialCard(options: {
     ctx.stroke();
   }
 
-  drawBrokenCookie(ctx, cookie, 62, 768, 196, 154);
-  drawCrumbs(ctx);
+  const cookieShift = many
+    ? Math.min(48, Math.max(0, paperBottom - 790))
+    : Math.min(36, Math.max(0, paperBottom - 748));
+  const cookieScale = many && paperBottom > 800 ? 0.82 : 1;
+  drawBrokenCookie(
+    ctx,
+    cookie,
+    62,
+    768 + cookieShift,
+    196 * cookieScale,
+    154 * cookieScale
+  );
+  drawCrumbs(ctx, cookieShift);
 
-  const pillY = 852;
+  const pillY = Math.min(
+    936,
+    Math.max(852, many ? paperBottom + 14 : claimY + 24)
+  );
   ctx.strokeStyle = "#e6007e";
   ctx.lineWidth = 3;
   roundRect(ctx, 292, pillY, 656, 54, 27);
