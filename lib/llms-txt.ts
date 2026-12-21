@@ -33,6 +33,8 @@ ${link(base, "/lean-academy/ricerca-e-innovazione-episodio-02", "Te lo spiego io
 ${link(base, "/lean-academy/ricerca-e-innovazione-episodio-01", "Te lo spiego io. SEO, AEO e GEO", "Video Lean Academy su SEO, AEO e GEO, con Lean.Agent.Olivetti")}
 ${link(base, "/contatti", "Contatti", "Sede Bologna, email, modulo Connect")}
 ${link(base, "/prenota-consulenza", "Prenota consulenza", "Consulenza gratuita di 30 minuti")}
+${link(base, "/future-cookie", "The Future Cookie 2027", "Regalo digitale LeanMe: scegli un superpotere, prendi un buon proposito per il 2027 e crea la tua card")}
+${link(base, "/leanlab/articolo/ultimi-giorni-di-apertura", "Ultimi giorni di apertura", "Newsletter Vita in LeanMe: ultimi giorni di apertura, Christmas Mode e il regalo The Future Cookie")}
 ${link(base, "/dicono-di-noi", "Dicono di noi", "Testimonianze clienti e partner")}
 
 ## Percorsi di servizio
