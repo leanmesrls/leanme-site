@@ -1,5 +1,58 @@
 [
   {
+    "slug": "ultimi-giorni-di-apertura",
+    "category": "vita-in-leanme",
+    "title": "Ultimi giorni di apertura",
+    "excerpt": [
+      "Vita in LeanMe. Temporarily fueled by Panettone. Ultimi giorni di apertura: passate a trovarci per un caffè prima che il laboratorio entri in Christmas Mode.",
+      "One more thing. Abbiamo un ultimo regalo per voi: The Future Cookie. Unlock date 01.01.2027. Dal 23 dicembre al 6 gennaio il laboratorio è chiuso. Riavvio del sistema: 8 gennaio 2027."
+    ],
+    "metaDescription": "Ultimi giorni di apertura del laboratorio LeanMe. Un ultimo regalo, The Future Cookie, si sblocca il 1 gennaio 2027. Christmas Mode dal 23 dicembre al 6 gennaio.",
+    "date": "2026-12-21",
+    "readTime": "1 min",
+    "image": {
+      "src": "/assets/leanlab/newsletter-ultimi-giorni-di-apertura.jpg",
+      "alt": "Vita in LeanMe Christmas Edition. Ultimi giorni di apertura e un ultimo regalo per voi: The Future Cookie, unlock date 01.01.2027.",
+      "replaceHint": "",
+      "width": 682,
+      "height": 1024
+    },
+    "author": "LeanMe",
+    "tags": [
+      "Newsletter"
+    ],
+    "bodyTemplate": "newsletter-ultimi-giorni",
+    "hideDefaultImage": true,
+    "cta": {
+      "href": "/future-cookie",
+      "label": "Scopri la sorpresa"
+    },
+    "faq": [
+      {
+        "question": "Fino a quando è aperto il laboratorio?",
+        "answer": "Sono gli ultimi giorni di apertura. Poi, dal 23 dicembre 2026 al 6 gennaio 2027, Christmas Mode è in attivazione e il laboratorio è chiuso."
+      },
+      {
+        "question": "Quando si sblocca il regalo?",
+        "answer": "The Future Cookie si sblocca il 1 gennaio 2027. Fino a quella data la pagina mostra il countdown."
+      },
+      {
+        "question": "Quando riparte il sistema?",
+        "answer": "Il riavvio del sistema è fissato all'8 gennaio 2027."
+      },
+      {
+        "question": "E se succede qualcosa di urgente?",
+        "answer": "Come sempre, ci siamo."
+      }
+    ],
+    "inPocheParole": [
+      "Questa pagina di Vita in LeanMe pubblica la newsletter degli ultimi giorni di apertura del laboratorio LeanMe.",
+      "Prima di Christmas Mode si può ancora passare per un caffè. La bacheca resta aggiornata con cartelli, aggiornamenti e piccole follie del laboratorio.",
+      "Il regalo è The Future Cookie: non si scarta, non si trova sotto l'albero e non richiede un aggiornamento software. Si sblocca il 1 gennaio 2027.",
+      "Dal 23 dicembre al 6 gennaio il laboratorio è chiuso. Riavvio del sistema: 8 gennaio 2027. LeanMe resta un'Azienda Ibrida. Powered by Human Intelligence. Amplified by AI."
+    ]
+  },
+  {
     "slug": "la-salute-passa-anche-dalle-parole",
     "category": "progetti-conclusi",
     "title": "La salute passa anche dalle parole.",

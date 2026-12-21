@@ -12,6 +12,7 @@ import { NewsletterEpisodio05 } from "./articles/NewsletterEpisodio05";
 import { NewsletterEpisodio06 } from "./articles/NewsletterEpisodio06";
 import { NewsletterEpisodio07 } from "./articles/NewsletterEpisodio07";
 import { NewsletterChristmasMode } from "./articles/NewsletterChristmasMode";
+import { NewsletterUltimiGiorni } from "./articles/NewsletterUltimiGiorni";
 import { NewsletterRicercaEpisodio01 } from "./articles/NewsletterRicercaEpisodio01";
 import { NewsletterRicercaEpisodio02 } from "./articles/NewsletterRicercaEpisodio02";
 import { AiActRegoleIntelligenzaArtificiale } from "./articles/AiActRegoleIntelligenzaArtificiale";
@@ -52,6 +53,8 @@ export function LeanLabArticleBody({
       return <NewsletterEpisodio07 cta={cta} />;
     case "newsletter-christmas-mode":
       return <NewsletterChristmasMode />;
+    case "newsletter-ultimi-giorni":
+      return <NewsletterUltimiGiorni cta={cta} />;
     case "newsletter-ricerca-episodio-01":
       return <NewsletterRicercaEpisodio01 videoCta={videoCta} />;
     case "newsletter-ricerca-episodio-02":
