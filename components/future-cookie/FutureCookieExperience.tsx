@@ -497,60 +497,60 @@ export function FutureCookieExperience({
         ) : null}
 
         {phase === "share" && leadPower ? (
-          <section className="fc-center" aria-labelledby="fc-share-title">
-            <h1 id="fc-share-title" className="fc-title" style={{ fontSize: "clamp(1.6rem, 5vw, 2.8rem)" }}>
-              {selected.length > 1
-                ? "I TUOI SUPERPOTERI SONO SBLOCCATI."
-                : FUTURE_COOKIE.share.title}
-            </h1>
-            <p className="fc-edition">
-              {selected.length > 1
-                ? "ORA TRASFORMALI IN IMPEGNI."
-                : FUTURE_COOKIE.share.subtitle}
-            </p>
-            <p className="fc-share-callout">{FUTURE_COOKIE.share.body}</p>
-            <p className="fc-lead fc-muted">{FUTURE_COOKIE.share.hashtagHint}</p>
-            {cardUrl ? (
-              // Preview blob locale: niente ottimizzazione Next.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={cardUrl}
-                alt={`Card personalizzata di ${formatDisplayName(personName)}: ${selected.map((item) => item.name).join(", ")}`}
-                className="fc-card-preview"
-              />
-            ) : null}
-            <div className="fc-actions">
-              <button type="button" className="fc-btn fc-btn-gold" onClick={downloadCard}>
-                {FUTURE_COOKIE.share.download}
-              </button>
-              <button type="button" className="fc-btn fc-btn-primary" onClick={shareCommitment}>
-                {FUTURE_COOKIE.share.share}
-              </button>
-              <button type="button" className="fc-btn fc-btn-ghost" onClick={copyPost}>
-                {FUTURE_COOKIE.share.copy}
-              </button>
-              <button type="button" className="fc-btn fc-btn-ghost" onClick={chooseAnother}>
-                {FUTURE_COOKIE.share.again}
-              </button>
+          <section className="fc-share" aria-labelledby="fc-share-title">
+            <div className="fc-center">
+              <h1 id="fc-share-title" className="fc-title" style={{ fontSize: "clamp(1.6rem, 5vw, 2.8rem)" }}>
+                {selected.length > 1
+                  ? "I TUOI SUPERPOTERI SONO SBLOCCATI."
+                  : FUTURE_COOKIE.share.title}
+              </h1>
+              <p className="fc-share-callout">{FUTURE_COOKIE.share.body}</p>
+              <p className="fc-lead">{FUTURE_COOKIE.finale.line1} {FUTURE_COOKIE.finale.line2}</p>
+              <p className="fc-lead">{FUTURE_COOKIE.finale.start}</p>
+              <p className="fc-lead">{FUTURE_COOKIE.finale.concrete}</p>
             </div>
+
+            <div className="fc-share-layout">
+              <div className="fc-share-card">
+                {cardUrl ? (
+                  // Preview blob locale: niente ottimizzazione Next.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={cardUrl}
+                    alt={`Card personalizzata di ${formatDisplayName(personName)}: ${selected.map((item) => item.name).join(", ")}`}
+                    className="fc-card-preview"
+                  />
+                ) : null}
+                <div className="fc-share-stack">
+                  <button type="button" className="fc-btn fc-btn-primary" onClick={shareCommitment}>
+                    {FUTURE_COOKIE.share.share}
+                  </button>
+                  <button type="button" className="fc-btn fc-btn-gold" onClick={downloadCard}>
+                    {FUTURE_COOKIE.share.download}
+                  </button>
+                  <button type="button" className="fc-btn fc-btn-ghost" onClick={chooseAnother}>
+                    {FUTURE_COOKIE.share.again}
+                  </button>
+                </div>
+              </div>
+
+              <div className="fc-share-post">
+                <p className="fc-share-post-text">
+                  {buildShareCopy(selected, typeof window === "undefined" ? FUTURE_COOKIE.siteUrl + FUTURE_COOKIE.path : landingUrl())}
+                </p>
+                <button type="button" className="fc-btn fc-btn-ghost" onClick={copyPost}>
+                  {FUTURE_COOKIE.share.copy}
+                </button>
+              </div>
+            </div>
+
             {toast ? (
               <p className="fc-toast" role="status">
                 {toast}
               </p>
             ) : null}
-            <p className="fc-lead fc-muted" style={{ whiteSpace: "pre-wrap", textAlign: "left" }}>
-              {buildShareCopy(selected, typeof window === "undefined" ? FUTURE_COOKIE.siteUrl + FUTURE_COOKIE.path : landingUrl())}
-            </p>
 
             <div className="fc-finale">
-              <p className="fc-title" style={{ fontSize: "clamp(1.5rem, 5vw, 2.6rem)" }}>
-                {FUTURE_COOKIE.finale.line1}
-              </p>
-              <p className="fc-title" style={{ fontSize: "clamp(1.5rem, 5vw, 2.6rem)", color: "#e6007e" }}>
-                {FUTURE_COOKIE.finale.line2}
-              </p>
-              <p className="fc-lead">{FUTURE_COOKIE.finale.start}</p>
-              <p className="fc-lead">{FUTURE_COOKIE.finale.concrete}</p>
               <p className="fc-lead fc-hand" style={{ fontSize: "1.6rem" }}>
                 {FUTURE_COOKIE.finale.wish}
               </p>

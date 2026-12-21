@@ -218,6 +218,8 @@ export function buildShareCopy(
     "",
     "Un impegno preso insieme a LeanMe.",
     "",
+    "Il futuro non si predice. Si progetta.",
+    "",
     "E tu, quale superpotere vuoi sbloccare?",
     "",
     `🥠 Scoprilo su ${landingUrl}`,
