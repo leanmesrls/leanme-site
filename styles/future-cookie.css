@@ -200,9 +200,9 @@
   z-index: 16;
   display: flex;
   justify-content: center;
-  margin: 1rem 0 0.4rem;
-  padding: 0.65rem 0 0.2rem;
-  background: linear-gradient(180deg, rgb(5 5 5 / 0), #050505 42%);
+  margin: 1.2rem 0 0.4rem;
+  padding: 1.1rem 0 0.35rem;
+  background: linear-gradient(180deg, rgb(5 5 5 / 0), #050505 38%);
 }
 
 .fc-cookie-glow {
@@ -226,6 +226,38 @@
   outline: 3px solid #fff;
   outline-offset: 8px;
   border-radius: 1.5rem;
+}
+
+.fc-open-cookie {
+  position: relative;
+  width: min(22rem, 86vw);
+  aspect-ratio: 850 / 660;
+}
+
+.fc-open-cookie-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.45));
+}
+
+.fc-open-cookie-right {
+  opacity: 0;
+}
+
+.fc-open-cookie.is-broken .fc-open-cookie-left {
+  clip-path: inset(0 48% 0 0);
+  transform: translate(-10%, 4%) rotate(-8deg);
+  transition: transform 0.7s ease;
+}
+
+.fc-open-cookie.is-broken .fc-open-cookie-right {
+  opacity: 1;
+  clip-path: inset(0 0 0 48%);
+  transform: translate(10%, 4%) rotate(8deg);
+  transition: transform 0.7s ease, opacity 0.2s ease;
 }
 
 .fc-cookie-svg {
@@ -465,22 +497,42 @@
 }
 
 .fc-paper {
-  width: min(28rem, 100%);
-  margin: 0.4rem auto 0;
+  width: min(32rem, 100%);
+  margin: 0.85rem auto 0;
   border-radius: 0.4rem 1.1rem 0.5rem 1rem;
   background:
     linear-gradient(180deg, #fff8ea, #f3e2bf);
   color: #2a2114;
-  padding: 1.2rem 1.2rem 1.3rem;
+  padding: 1.25rem 1.3rem 1.35rem;
   box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
   transform-origin: top center;
   animation: fc-unfold 0.7s ease both;
 }
 
+.fc-paper-kicker {
+  margin: 0 0 0.7rem !important;
+  color: #9a6b12;
+  font-size: 0.72rem !important;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
 .fc-paper p {
   margin: 0 0 0.55rem;
-  font-size: 1.02rem;
-  line-height: 1.45;
+  font-size: clamp(1.12rem, 3.4vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.fc-share-callout {
+  margin: 1.2rem auto 0;
+  max-width: 36rem;
+  color: #fff;
+  font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
 }
 
 .fc-paper p:last-child {
@@ -502,6 +554,10 @@
   border-radius: 40% 60% 50% 40%;
   background: #e0b84a;
   animation: fc-crumb 0.85s ease-out forwards;
+}
+
+.fc-choose {
+  padding-bottom: 1.5rem;
 }
 
 .fc-grid {
@@ -550,7 +606,8 @@
   outline-offset: 3px;
 }
 
-.fc-power[aria-checked="true"] {
+.fc-power[aria-checked="true"],
+.fc-power[aria-pressed="true"] {
   border-color: var(--power);
   box-shadow: 0 0 0 1px var(--power), 0 0 28px color-mix(in srgb, var(--power) 35%, transparent);
   background:
@@ -831,7 +888,9 @@
   .fc-locked-halo,
   .fc-locked-particle,
   .fc-locked-lock,
-  .fc-locked-claim-accent::after {
+  .fc-locked-claim-accent::after,
+  .fc-open-cookie-left,
+  .fc-open-cookie-right {
     animation: none !important;
     transition: none !important;
   }

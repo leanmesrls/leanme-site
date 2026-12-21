@@ -47,19 +47,21 @@
   },
   "open": {
     "lead": "Non possiamo prevedere il tuo futuro.",
-    "follow": "Ma possiamo aiutarti a scegliere come costruirlo.",
+    "follow": "Il futuro non si predice, ma si progetta.",
     "cta": "APRI IL TUO BISCOTTO",
+    "fortuneKicker": "IL MESSAGGIO DEL BISCOTTO",
     "fortune": [
-      "Quest'anno niente predizioni.",
-      "Il tuo futuro lo scegli tu.",
-      "LeanMe ti invita a sbloccare un superpotere e a trasformarlo in un buon proposito professionale per il 2027."
+      "Scegli tu il tuo buon proposito per il 2027.",
+      "Ti aiuterà a sviluppare nuovi superpoteri e a iniziare al meglio il nuovo anno."
     ],
-    "next": "SCOPRI I SUPERPOTERI"
+    "next": "SCEGLI I TUOI SUPERPOTERI"
   },
   "choose": {
-    "title": "QUALE SUPERPOTERE VUOI SBLOCCARE NEL 2027?",
-    "subtitle": "15 superpoteri.\n15 buoni propositi.\nUn futuro da progettare.",
-    "cta": "QUESTO È IL MIO BUON PROPOSITO"
+    "title": "QUALI SUPERPOTERI VUOI SBLOCCARE NEL 2027?",
+    "subtitle": "Puoi sceglierne più di uno.\nOgni superpotere è un buon proposito.",
+    "nameLabel": "Come ti chiami?",
+    "nameHint": "Nome, oppure nome e cognome. Registriamo nome e superpoteri scelti per tenere traccia di chi partecipa. Nessuna email.",
+    "cta": "SBLOCCA I MIEI SUPERPOTERI"
   },
   "commit": {
     "title": "PRENDIAMO QUESTO IMPEGNO INSIEME?",
@@ -71,17 +73,17 @@
     "nameLabel": "Come ti chiami?",
     "nameHint": "Nome, oppure nome e cognome. Nessuna email, nessuna registrazione.",
     "cta": "SBLOCCA IL MIO SUPERPOTERE",
-    "unlocked": "SUPERPOTERE 2027 SBLOCCATO DA LEANME!"
+    "unlocked": "SUPERPOTERI 2027 SBLOCCATI DA LEANME!"
   },
   "share": {
     "title": "IL TUO SUPERPOTERE È SBLOCCATO.",
     "subtitle": "ORA TRASFORMALO IN UN IMPEGNO.",
-    "body": "Condividi il tuo buon proposito per il 2027 e invita altre persone a sbloccare il proprio superpotere.",
+    "body": "Scarica la tua card o condividila: ti aiuterà a mantenere i tuoi impegni 2027.",
     "hashtagHint": "Ricordati di utilizzare gli hashtag #LeanMe e #My2027Commitment, così potremo ritrovare anche il tuo impegno!",
     "download": "SCARICA LA TUA CARD",
     "share": "CONDIVIDI IL TUO IMPEGNO",
     "copy": "COPIA IL TESTO DEL POST",
-    "again": "SCEGLI UN ALTRO SUPERPOTERE",
+    "again": "SCEGLI ALTRI SUPERPOTERI",
     "copied": "Testo copiato negli appunti.",
     "downloaded": "Card scaricata.",
     "shared": "Condivisione avviata.",
@@ -99,7 +101,9 @@
   "card": {
     "kicker": "THE FUTURE COOKIE // 2027",
     "unlocked": "SUPERPOTERE SBLOCCATO DA LEANME",
+    "unlockedMany": "SUPERPOTERI SBLOCCATI DA LEANME",
     "purposeLabel": "IL MIO BUON PROPOSITO PER IL 2027",
+    "purposeLabelMany": "I MIEI BUONI PROPOSITI PER IL 2027",
     "together": "Un impegno preso insieme a LeanMe."
   },
   "name": {
