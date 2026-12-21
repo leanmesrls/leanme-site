@@ -725,8 +725,10 @@
   width: min(28rem, 100%);
   height: auto;
   margin: 0 auto;
-  border-radius: 1rem;
-  box-shadow: 0 24px 50px rgb(0 0 0 / 0.45);
+  border-radius: 0.45rem;
+  box-shadow:
+    0 0 0 1px rgb(224 184 74 / 0.55),
+    0 24px 50px rgb(0 0 0 / 0.45);
 }
 
 .fc-share-layout {
