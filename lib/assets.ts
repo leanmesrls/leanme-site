@@ -25,7 +25,7 @@ export const ASSETS = {
     newsletterEpisodio06: "/assets/leanlab/newsletter-episodio-06.jpg",
     newsletterEpisodio07: "/assets/leanlab/newsletter-episodio-07.jpg",
     newsletterChristmasMode: "/assets/leanlab/newsletter-christmas-mode-in-arrivo.png",
-    newsletterUltimiGiorni: "/assets/leanlab/newsletter-ultimi-giorni-di-apertura.jpg",
+    newsletterUltimiGiorni: "/assets/leanlab/newsletter-ultimi-giorni-di-apertura-v2.jpg",
     newsletterRicercaEpisodio01: "/assets/leanlab/newsletter-ricerca-episodio-01-v2.png",
     newsletterRicercaEpisodio01Hero:
       "/assets/leanlab/newsletter-ricerca-episodio-01-hero.jpg",
