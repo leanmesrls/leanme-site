@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 import {
@@ -29,12 +30,14 @@ export async function POST(request: Request) {
   }
 
   const previewRequested = payload.preview === true;
+  const previewCookie = (await cookies()).get("fc_anteprima")?.value === "1";
   const previewAllowed =
     previewRequested &&
     (isFutureCookiePreviewAllowed() ||
+      previewCookie ||
       isFutureCookiePreviewToken(payload.previewToken));
 
-  if (!isFutureCookieUnlocked(Date.now(), previewAllowed)) {
+  if (!previewAllowed && !isFutureCookieUnlocked(Date.now(), false)) {
     return NextResponse.json(
       { error: "Il biscotto si sblocca il 1 gennaio 2027." },
       { status: 403 }
