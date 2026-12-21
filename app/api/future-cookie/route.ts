@@ -79,6 +79,8 @@ export async function POST(request: Request) {
         error: result.error,
         recorded: false,
         ...(result.brevoStatus ? { brevoStatus: result.brevoStatus } : {}),
+        ...(result.brevoCode ? { brevoCode: result.brevoCode } : {}),
+        ...(result.brevoMessage ? { brevoMessage: result.brevoMessage } : {}),
       },
       { status: result.status }
     );

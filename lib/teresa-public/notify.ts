@@ -1,4 +1,5 @@
 import type { TeresaPublicThread } from "@/types/teresa-public";
+import { listBrevoApiKeys } from "@/lib/brevo-api-key";
 import { SITE_URL } from "@/lib/metadata";
 
 function parseFrom(
@@ -23,9 +24,7 @@ function parseFrom(
 export async function notifyTeresaPublicLead(
   thread: TeresaPublicThread
 ): Promise<{ sent: boolean; reason?: string }> {
-  const apiKey =
-    process.env.BREVO_API_KEY?.trim() ||
-    process.env.SENDINBLUE_API_KEY?.trim();
+  const apiKey = listBrevoApiKeys()[0]?.key;
   const to = (process.env.TERESA_NOTIFY_TO?.trim() || "info@leanme.it")
     .split(",")
     .map((item) => item.trim())

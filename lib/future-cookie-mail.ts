@@ -1,3 +1,4 @@
+import { listBrevoApiKeys, parseBrevoError } from "@/lib/brevo-api-key";
 import { getSuperpowerById } from "@/lib/future-cookie";
 
 export interface FutureCookieMailEntry {
@@ -30,22 +31,24 @@ function escapeHtml(value: string): string {
 }
 
 export function isFutureCookieMailConfigured(): boolean {
-  return Boolean(
-    process.env.BREVO_API_KEY?.trim() || process.env.SENDINBLUE_API_KEY?.trim()
-  );
+  return listBrevoApiKeys().length > 0;
 }
 
 export async function sendFutureCookieMail(
   entry: FutureCookieMailEntry
 ): Promise<
   | { ok: true }
-  | { ok: false; status: number; error: string; brevoStatus?: number }
+  | {
+      ok: false;
+      status: number;
+      error: string;
+      brevoStatus?: number;
+      brevoCode?: string;
+      brevoMessage?: string;
+    }
 > {
-  const apiKey =
-    process.env.BREVO_API_KEY?.trim() ||
-    process.env.SENDINBLUE_API_KEY?.trim() ||
-    "";
-  if (!apiKey) {
+  const apiKeys = listBrevoApiKeys();
+  if (apiKeys.length === 0) {
     return {
       ok: false,
       status: 503,
@@ -99,35 +102,61 @@ export async function sendFutureCookieMail(
     .map((line) => (line ? escapeHtml(line) : "<br>"))
     .join("<br>")}</p>`;
 
-  const sender = await resolveVerifiedSender(apiKey, from);
-  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      accept: "application/json",
-      "content-type": "application/json",
-      "api-key": apiKey,
-    },
-    body: JSON.stringify({
-      sender,
-      to: [{ email: to }],
-      subject,
-      textContent,
-      htmlContent,
-    }),
-  });
+  let lastFailure:
+    | {
+        status: number;
+        code?: string;
+        message?: string;
+        source: string;
+      }
+    | undefined;
 
-  if (!response.ok) {
-    const detail = (await response.text().catch(() => "")).replaceAll(/\s+/g, " ").trim().slice(0, 180);
-    console.error("[future-cookie] Brevo error:", response.status, detail);
-    return {
-      ok: false,
-      status: 502,
-      error: "La mail di partecipazione non è partita.",
-      brevoStatus: response.status,
+  for (const candidate of apiKeys) {
+    const sender = await resolveVerifiedSender(candidate.key, from);
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        "api-key": candidate.key,
+      },
+      body: JSON.stringify({
+        sender,
+        to: [{ email: to }],
+        subject,
+        textContent,
+        htmlContent,
+      }),
+    });
+
+    if (response.ok) return { ok: true };
+
+    const detail = await response.text().catch(() => "");
+    const parsed = parseBrevoError(detail);
+    console.error(
+      "[future-cookie] Brevo error:",
+      candidate.source,
+      response.status,
+      parsed.code ?? "",
+      parsed.message ?? detail.replaceAll(/\s+/g, " ").trim().slice(0, 180)
+    );
+    lastFailure = {
+      status: response.status,
+      code: parsed.code,
+      message: parsed.message,
+      source: candidate.source,
     };
+    if (response.status !== 401) break;
   }
 
-  return { ok: true };
+  return {
+    ok: false,
+    status: 502,
+    error: "La mail di partecipazione non è partita.",
+    brevoStatus: lastFailure?.status,
+    brevoCode: lastFailure?.code,
+    brevoMessage: lastFailure?.message,
+  };
 }
 
 async function resolveVerifiedSender(
