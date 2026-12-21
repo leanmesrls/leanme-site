@@ -22,6 +22,8 @@ interface LeanLabCarouselProps {
   articles: LeanLabArticle[];
   compactTop?: boolean;
   showNewsletterCta?: boolean;
+  /** Pagina LeanLab: tutti gli articoli filtrati restano visibili, senza paginazione. */
+  showAll?: boolean;
   className?: string;
 }
 
@@ -229,6 +231,7 @@ export function LeanLabCarousel({
   articles,
   compactTop = false,
   showNewsletterCta = true,
+  showAll = false,
   className,
 }: LeanLabCarouselProps) {
   const reducedMotion = useReducedMotion();
@@ -245,8 +248,12 @@ export function LeanLabCarousel({
   }, [articles, activeCategory]);
 
   const pageSize = 4;
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const visible = filtered.slice(page * pageSize, page * pageSize + pageSize);
+  const totalPages = showAll
+    ? 1
+    : Math.max(1, Math.ceil(filtered.length / pageSize));
+  const visible = showAll
+    ? filtered
+    : filtered.slice(page * pageSize, page * pageSize + pageSize);
 
   function selectTab(id: string) {
     setActiveTab(id);
@@ -350,7 +357,7 @@ export function LeanLabCarousel({
         <div className="relative mt-8 md:mt-10">
           <AnimatePresence mode="wait">
             <motion.div
-              key={`${activeTab}-${page}`}
+              key={showAll ? activeTab : `${activeTab}-${page}`}
               initial={reducedMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reducedMotion ? undefined : { opacity: 0, y: -12 }}
@@ -372,32 +379,48 @@ export function LeanLabCarousel({
           </AnimatePresence>
 
           <div className="md:hidden">
-            <MobileArticleCarousel
-              key={activeTab}
-              articles={filtered}
-              reducedMotion={reducedMotion}
-            />
-          </div>
-
-          <div className="mt-6 hidden items-center justify-center gap-2 md:flex">
-            {Array.from({ length: totalPages }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                aria-label={`Pagina ${index + 1}`}
-                aria-current={page === index ? "true" : undefined}
-                onClick={() => setPage(index)}
-                className={cn(
-                  "h-2.5 w-2.5 rounded-full transition-all duration-300",
-                  page === index
-                    ? "scale-125 bg-leanme-fuchsia"
-                    : "bg-white/20 hover:bg-white/40"
+            {showAll ? (
+              <div className="grid gap-4">
+                {filtered.length > 0 ? (
+                  filtered.map((article) => (
+                    <ArticleCard key={article.slug} article={article} />
+                  ))
+                ) : (
+                  <p className="text-sm text-white/45">
+                    Nessun articolo in questa categoria al momento.
+                  </p>
                 )}
+              </div>
+            ) : (
+              <MobileArticleCarousel
+                key={activeTab}
+                articles={filtered}
+                reducedMotion={reducedMotion}
               />
-            ))}
+            )}
           </div>
 
-          {totalPages > 1 && (
+          {!showAll ? (
+            <div className="mt-6 hidden items-center justify-center gap-2 md:flex">
+              {Array.from({ length: totalPages }).map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  aria-label={`Pagina ${index + 1}`}
+                  aria-current={page === index ? "true" : undefined}
+                  onClick={() => setPage(index)}
+                  className={cn(
+                    "h-2.5 w-2.5 rounded-full transition-all duration-300",
+                    page === index
+                      ? "scale-125 bg-leanme-fuchsia"
+                      : "bg-white/20 hover:bg-white/40"
+                  )}
+                />
+              ))}
+            </div>
+          ) : null}
+
+          {!showAll && totalPages > 1 && (
             <div className="pointer-events-none absolute inset-y-0 hidden w-full items-center justify-between lg:flex">
               <button
                 type="button"

@@ -61,6 +61,7 @@ export default function LeanLabPage() {
         articles={articles}
         compactTop
         showNewsletterCta={false}
+        showAll
       />
       <section
         aria-label="Guida alle categorie LeanLab"
