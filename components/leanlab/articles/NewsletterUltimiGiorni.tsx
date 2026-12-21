@@ -16,7 +16,7 @@ export function NewsletterUltimiGiorni({ cta }: NewsletterUltimiGiorniProps) {
   const image = (
     <Image
       src={ASSETS.leanlab.newsletterUltimiGiorni}
-      alt="Vita in LeanMe Christmas Edition. Ultimi giorni di apertura: la nostra bacheca è sempre aggiornata. One more thing: abbiamo un ultimo regalo per voi. Unlock date 01.01.2027. Dal 23 dicembre al 6 gennaio Christmas Mode in attivazione, laboratorio chiuso. Riavvio del sistema: 8 gennaio 2027."
+      alt="Vita in LeanMe Christmas Edition. Ultimi giorni di apertura: la nostra bacheca è sempre aggiornata. One more thing: abbiamo un ultimo regalo per voi. Unlock date 01.01.2027. Dal 23 dicembre al 6 gennaio Christmas Mode in attivazione, laboratorio chiuso. Riavvio del sistema: 7 gennaio 2027."
       width={682}
       height={1024}
       className="h-auto w-full"
