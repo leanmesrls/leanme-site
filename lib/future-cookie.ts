@@ -46,9 +46,15 @@ export interface FutureCookieCopy {
   presents: string;
   title: string;
   locked: {
-    ready: string;
+    claimLine1: string;
+    claimLine2: string;
+    question: string;
+    gift: string;
     lines: string[];
     unlockDateLabel: string;
+    readyHint: string;
+    cookieAlt: string;
+    cookieSrc: string;
     units: {
       days: string;
       hours: string;

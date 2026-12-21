@@ -25,13 +25,19 @@
   "presents": "LEANME PRESENTS",
   "title": "THE FUTURE COOKIE",
   "locked": {
-    "ready": "Il tuo regalo è quasi pronto.",
+    "claimLine1": "IL FUTURO NON SI PREDICE.",
+    "claimLine2": "SI PROGETTA.",
+    "question": "«E se, per una volta, il biscotto della fortuna non ti raccontasse il futuro, ma ti aiutasse a costruirlo?»",
+    "gift": "Un regalo da LeanMe per il tuo 2027.",
     "lines": [
       "Non si scarta a Natale.",
       "Non si trova sotto l'albero.",
       "E non richiede nemmeno un aggiornamento software."
     ],
     "unlockDateLabel": "UNLOCK DATE: 01.01.2027",
+    "readyHint": "Preparati a sbloccare il tuo superpotere.",
+    "cookieAlt": "Biscotto della fortuna dorato, chiuso, con un bigliettino LeanMe",
+    "cookieSrc": "/future-cookie/fortune-cookie.webp",
     "units": {
       "days": "GIORNI",
       "hours": "ORE",

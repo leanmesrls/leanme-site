@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { FortuneCookie } from "@/components/future-cookie/FortuneCookie";
+import { LockedCookieHero } from "@/components/future-cookie/LockedCookieHero";
 import { SuperpowerIcon } from "@/components/future-cookie/SuperpowerIcon";
 import { drawSocialCard } from "@/components/future-cookie/drawSocialCard";
 import { InPocheParoleBox } from "@/components/seo/InPocheParoleBox";
@@ -257,23 +258,27 @@ export function FutureCookieExperience({
         ) : null}
 
         {phase === "locked" ? (
-          <section className="fc-center" aria-labelledby="fc-locked-title">
+          <section className="fc-locked fc-center" aria-labelledby="fc-locked-title">
             <p className="fc-kicker">{FUTURE_COOKIE.presents}</p>
             <h1 id="fc-locked-title" className="fc-title">
               {FUTURE_COOKIE.title}
             </h1>
             <p className="fc-edition">{FUTURE_COOKIE.edition}</p>
-            <div className="fc-cookie-stage">
-              <div className="fc-cookie-glow" />
-              <FortuneCookie locked labelledBy={cookieTitleId} />
+            <p className="fc-locked-claim">
+              <span>{FUTURE_COOKIE.locked.claimLine1}</span>
+              <span className="fc-locked-claim-accent">
+                {FUTURE_COOKIE.locked.claimLine2}
+              </span>
+            </p>
+            <p className="fc-locked-question">{FUTURE_COOKIE.locked.question}</p>
+            <LockedCookieHero />
+            <p className="fc-locked-gift">{FUTURE_COOKIE.locked.gift}</p>
+            <div className="fc-locked-lines">
+              {FUTURE_COOKIE.locked.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
             </div>
-            <p className="fc-lead">{FUTURE_COOKIE.locked.ready}</p>
-            {FUTURE_COOKIE.locked.lines.map((line) => (
-              <p key={line} className="fc-lead fc-muted">
-                {line}
-              </p>
-            ))}
-            <p className="fc-edition">{FUTURE_COOKIE.locked.unlockDateLabel}</p>
+            <p className="fc-locked-unlock">{FUTURE_COOKIE.locked.unlockDateLabel}</p>
             <div
               className="fc-countdown"
               role="timer"
@@ -296,7 +301,7 @@ export function FutureCookieExperience({
                 </div>
               ))}
             </div>
-            <p className="fc-lead">{FUTURE_COOKIE.claim}</p>
+            <p className="fc-locked-ready">{FUTURE_COOKIE.locked.readyHint}</p>
           </section>
         ) : null}
 
@@ -566,7 +571,7 @@ export function FutureCookieExperience({
           </section>
         ) : null}
 
-        {(phase === "locked" || phase === "share") && summary.length > 0 ? (
+        {phase === "share" && summary.length > 0 ? (
           <div className="fc-seo">
             <InPocheParoleBox paragraphs={summary} />
           </div>
