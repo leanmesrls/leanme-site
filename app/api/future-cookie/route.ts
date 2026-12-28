@@ -7,7 +7,12 @@ import {
 } from "@/lib/future-cookie-mail";
 import { isFutureCookiePreviewToken } from "@/lib/future-cookie-preview";
 import {
+  createFutureCookieEntry,
+  saveFutureCookieEntry,
+} from "@/lib/future-cookie-store";
+import {
   FUTURE_COOKIE_UNLOCK_MS,
+  getSuperpowerById,
   isFutureCookiePreviewAllowed,
   isFutureCookieUnlocked,
   validatePersonName,
@@ -61,30 +66,61 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!isFutureCookieMailConfigured()) {
+  const preview = previewAllowed && Date.now() < FUTURE_COOKIE_UNLOCK_MS;
+  const powerNames = powerIds
+    .map((id) => getSuperpowerById(id)?.name)
+    .filter((item): item is string => Boolean(item));
+
+  const entry = createFutureCookieEntry({
+    name: checked.value,
+    powerIds,
+    powerNames,
+    preview,
+  });
+
+  try {
+    await saveFutureCookieEntry(entry);
+  } catch (error) {
+    console.error("[future-cookie] salvataggio non riuscito:", error);
     return NextResponse.json(
-      { error: "Invio email non configurato.", recorded: false },
+      { error: "La partecipazione non è stata salvata.", recorded: false },
       { status: 503 }
     );
+  }
+
+  if (!isFutureCookieMailConfigured()) {
+    entry.mailError = "Invio email non configurato.";
+    await saveFutureCookieEntry(entry).catch((error) => {
+      console.error("[future-cookie] aggiornamento mail non riuscito:", error);
+    });
+    return NextResponse.json({ recorded: true, mailed: false });
   }
 
   const result = await sendFutureCookieMail({
     name: checked.value,
     powerIds,
-    preview: previewAllowed && Date.now() < FUTURE_COOKIE_UNLOCK_MS,
+    preview,
   });
   if (!result.ok) {
-    return NextResponse.json(
-      {
-        error: result.error,
-        recorded: false,
-        ...(result.brevoStatus ? { brevoStatus: result.brevoStatus } : {}),
-        ...(result.brevoCode ? { brevoCode: result.brevoCode } : {}),
-        ...(result.brevoMessage ? { brevoMessage: result.brevoMessage } : {}),
-      },
-      { status: result.status }
-    );
+    entry.mailError = result.brevoMessage || result.error;
+    await saveFutureCookieEntry(entry).catch((error) => {
+      console.error("[future-cookie] aggiornamento mail non riuscito:", error);
+    });
+    return NextResponse.json({
+      recorded: true,
+      mailed: false,
+      error: result.error,
+      ...(result.brevoStatus ? { brevoStatus: result.brevoStatus } : {}),
+      ...(result.brevoCode ? { brevoCode: result.brevoCode } : {}),
+      ...(result.brevoMessage ? { brevoMessage: result.brevoMessage } : {}),
+    });
   }
 
-  return NextResponse.json({ recorded: true });
+  entry.mailedAt = new Date().toISOString();
+  entry.mailError = null;
+  await saveFutureCookieEntry(entry).catch((error) => {
+    console.error("[future-cookie] aggiornamento mail non riuscito:", error);
+  });
+
+  return NextResponse.json({ recorded: true, mailed: true });
 }

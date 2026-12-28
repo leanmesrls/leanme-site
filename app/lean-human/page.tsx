@@ -5,7 +5,8 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Lean.Human",
-  description: "Teresa pubblica, interesse sugli articoli e Prompt Builder.",
+  description:
+    "Teresa pubblica, interesse sugli articoli, Prompt Builder e Future Cookie.",
   path: "/lean-human",
   noIndex: true,
 });

@@ -173,8 +173,14 @@ export function FutureCookieExperience({
           previewToken,
         }),
       });
-      if (!response.ok) {
-        setToast("La mail di partecipazione non è partita. La card resta tua.");
+      const payload = (await response.json().catch(() => null)) as {
+        recorded?: boolean;
+        mailed?: boolean;
+      } | null;
+      if (!response.ok || payload?.recorded !== true) {
+        setToast("La partecipazione non è stata salvata. La card resta tua.");
+      } else if (payload.mailed === false) {
+        setToast("Partecipazione salvata. La mail di avviso non è partita.");
       }
       await generateCard(selected, result.value);
       const wait = prefersReducedMotion() ? 200 : 1600;

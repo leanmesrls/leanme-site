@@ -41,6 +41,7 @@ yarn-error.log*
 .prompt-builder-data/
 .leanlab-data/
 .rebuild-data/
+.future-cookie-data/
 
 # vercel
 .vercel

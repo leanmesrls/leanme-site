@@ -121,6 +121,12 @@ export function LeanHumanInbox() {
             >
               Interesse articoli
             </Link>
+            <Link
+              href="/lean-human/future-cookie"
+              className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.08em] text-white/45 hover:text-white"
+            >
+              Future Cookie
+            </Link>
           </div>
           <button
             type="button"
