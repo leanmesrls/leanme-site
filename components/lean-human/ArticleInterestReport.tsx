@@ -58,12 +58,17 @@ export function ArticleInterestReport() {
       <p className="mt-2 text-sm text-white/60">
         Stelline da 1 a 5 su «Ti interessa questo argomento?». {total} voti in totale.
       </p>
-      <Link
-        href="/lean-human"
-        className="mt-3 inline-block text-[11px] font-semibold uppercase tracking-[0.08em] text-white/45 hover:text-white"
-      >
-        Teresa pubblica
-      </Link>
+      <div className="mt-3 flex flex-wrap gap-3 text-[11px] font-semibold uppercase tracking-[0.08em]">
+        <Link href="/lean-human" className="text-white/45 hover:text-white">
+          Teresa pubblica
+        </Link>
+        <Link
+          href="/lean-human/future-cookie"
+          className="text-white/45 hover:text-white"
+        >
+          Future Cookie
+        </Link>
+      </div>
       {error ? <p className="mt-4 text-sm text-red-300">{error}</p> : null}
       <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
         <table className="w-full min-w-[720px] text-left text-sm text-white">

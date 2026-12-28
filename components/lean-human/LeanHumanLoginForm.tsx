@@ -47,7 +47,7 @@ export function LeanHumanLoginForm() {
           Supervisione Teresa
         </h1>
         <p className="mt-2 text-sm text-white/55">
-          Area riservata operatori LeanMe — chat sito pubblico.
+          Area riservata operatori LeanMe — chat, report e partecipazioni.
         </p>
       </div>
       <label className="block space-y-2 text-sm">
